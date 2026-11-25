@@ -1,16 +1,27 @@
 package com.javarush.mashin.projectjstl.entity;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.util.HashMap;
 import java.util.Map;
+
+
+@NoArgsConstructor
+@AllArgsConstructor
+@Getter
+@Setter
 
 public class UserDTO {
 	private int id;
 	private String name;
 	private ROLE role;
+	private int gameWin;
+	private int gameLoss;
+	private int gamePlayed;
 	private Map<Integer, String> gamesInProgress = new HashMap<>();
-
-	public UserDTO() {
-	}
 
 	public UserDTO(int id, String name, ROLE role) {
 		this.id = id;
@@ -18,28 +29,7 @@ public class UserDTO {
 		this.role = role;
 	}
 
-	public Map<Integer, String> getGamesInProgress() {
-		return gamesInProgress;
-	}
-
-	public void setGameInProgress(Map<Integer, String> gameInProgress) {
-		this.gamesInProgress = gameInProgress;
-	}
-
-	public int getId() {
-		return id;
-	}
-
-	public String getName() {
-		return name;
-	}
-
-	public ROLE getRole() {
-		return role;
-	}
-
-
-	public void setName(String name) {
-		this.name = name;
+	public int getGameInProgressCount(){
+		return gamesInProgress.size();
 	}
 }

@@ -1,13 +1,14 @@
 package com.javarush.mashin.projectjstl.service;
 
+import com.javarush.mashin.projectjstl.entity.GameInProgressEntity;
+import com.javarush.mashin.projectjstl.entity.PlayedGamesEntity;
 import com.javarush.mashin.projectjstl.entity.ROLE;
 import com.javarush.mashin.projectjstl.entity.UserDTO;
 import com.javarush.mashin.projectjstl.entity.UserEntity;
-import com.javarush.mashin.projectjstl.entity.UserStatDTO;
 import com.javarush.mashin.projectjstl.entity.UserStatEntity;
-import com.javarush.mashin.projectjstl.repository.GameInProgressRepository;
-import com.javarush.mashin.projectjstl.repository.PlayedGamesRepository;
-import com.javarush.mashin.projectjstl.repository.UserRepository;
+import com.javarush.mashin.projectjstl.repository.GameInProgressRepositoryHibernate;
+import com.javarush.mashin.projectjstl.repository.PlayedGamesRepositoryHibernate;
+import com.javarush.mashin.projectjstl.repository.UserRepositoryHibernate;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -15,12 +16,12 @@ import java.util.List;
 import java.util.Map;
 
 public class UserService {
-	private UserRepository userRepository;
-	private PlayedGamesRepository playedGamesRepository;
-	private GameInProgressRepository gameInProgressRepository;
+	private UserRepositoryHibernate userRepository;
+	private PlayedGamesRepositoryHibernate playedGamesRepository;
+	private GameInProgressRepositoryHibernate gameInProgressRepository;
 
-	public UserService(UserRepository userRepository, PlayedGamesRepository playedGamesRepository,
-					   GameInProgressRepository gameInProgressRepository) {
+	public UserService(UserRepositoryHibernate userRepository, PlayedGamesRepositoryHibernate playedGamesRepository,
+					   GameInProgressRepositoryHibernate gameInProgressRepository) {
 		this.userRepository = userRepository;
 		this.playedGamesRepository = playedGamesRepository;
 		this.gameInProgressRepository = gameInProgressRepository;
@@ -65,10 +66,9 @@ public class UserService {
 
 	public UserDTO getUserDTO(int userId) {
 		UserEntity user = userRepository.getById(userId);
-		UserDTO userDTO = getDTOFromEntity(user);
-		Map<Integer, String> map = gameInProgressRepository.getAllGameInProgressForUser(userId);
-		userDTO.setGameInProgress(map);
-		return userDTO;
+		PlayedGamesEntity pge = playedGamesRepository.getPlayedGamesEntityById(userId);
+		List<GameInProgressEntity> gip = gameInProgressRepository.getAllGameInProgressById(userId);
+		return getDTOFromEntities(user, pge, gip);
 	}
 
 	public void deleteUser(int userId) {
@@ -88,6 +88,25 @@ public class UserService {
 		}
 		return userDTOList;
 	}
+
+	private UserDTO getDTOFromEntities(UserEntity userEntity, PlayedGamesEntity playedGamesEntity,
+									   List<GameInProgressEntity> gamesInProgressEntity) {
+		UserDTO userDTO = new UserDTO();
+		userDTO.setId(userEntity.getId());
+		userDTO.setName(userEntity.getName());
+		userDTO.setGameWin(playedGamesEntity.getWin());
+		userDTO.setGameWin(playedGamesEntity.getLose());
+		userDTO.setGameWin(playedGamesEntity.getGamePlayed());
+
+		Map<Integer, String> map = new HashMap<>();
+
+		for (GameInProgressEntity gip : gamesInProgressEntity) {
+			map.put(gip.getQuestId(), gip.getStepId());
+		}
+
+		return userDTO;
+	}
+
 
 	private UserDTO getDTOFromEntity(UserEntity userEntity) {
 		int id = userEntity.getId();

@@ -1,11 +1,11 @@
 package com.javarush.mashin.projectjstl.repository;
 
-import com.javarush.mashin.projectjstl.entity.ROLE;
+import com.javarush.mashin.projectjstl.controllers.MyHibernate;
 import com.javarush.mashin.projectjstl.entity.UserEntity;
 import com.javarush.mashin.projectjstl.entity.UserStatEntity;
 import com.javarush.mashin.projectjstl.exception.ProjectJSTLException;
+import org.hibernate.Session;
 
-import java.security.KeyStore;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -15,9 +15,12 @@ import java.util.List;
 
 public class UserRepository extends Repository {
 
-	public UserRepository() {
+	MyHibernate myHibernate;
+
+	public UserRepository(MyHibernate myHibernate) {
 		init();
 		checkOrCreateTable();
+		this.myHibernate = myHibernate;
 	}
 
 	private void checkOrCreateTable() {
@@ -65,24 +68,32 @@ public class UserRepository extends Repository {
 	}
 
 	public UserEntity getById(int id) {
-		String sql = "SELECT * FROM users WHERE id=?";
-		try (Connection conn = getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
-			ps.setInt(1, id);
-			ResultSet rs = ps.executeQuery();
-			if (rs.next()) {
-				UserEntity res = rsToUserEntity(rs);
-				return res;
-			} else {
-				return null;
-			}
-		} catch (SQLException e) {
-			throw new ProjectJSTLException(e);
+		try(Session session = myHibernate.getSession() ){
+			UserEntity userEntity = session.get(UserEntity.class, id);
+			return userEntity;
 		}
 	}
+//	public UserEntity getById(int id) {
+//		String sql = "SELECT * FROM users WHERE id=?";
+//		try (Connection conn = getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+//			ps.setInt(1, id);
+//			ResultSet rs = ps.executeQuery();
+//			if (rs.next()) {
+//				UserEntity res = rsToUserEntity(rs);
+//				return res;
+//			} else {
+//				return null;
+//			}
+//		} catch (SQLException e) {
+//			throw new ProjectJSTLException(e);
+//		}
+//	}
 
 	public List<UserStatEntity> getAllUserStat() {
 		String sql = "WITH u_g_p AS (SELECT user_id, COUNT(*) AS total FROM game_in_progress GROUP BY user_id) SELECT "
-				+ "users.id AS id, users.role as role ,users.name AS name,played_games.game_win AS game_win,played_games.game_lose   AS " + "game_lose,played_games.game_played AS game_played,u_g_p.total AS game_in_progress_total FROM users JOIN played_games" + " ON users.id = played_games.user_id LEFT JOIN u_g_p ON users.id = u_g_p.user_id;";
+				+ "users.id AS id, users.role as role ,users.name AS name,played_games.game_win AS game_win,played_games.game_lose   AS "
+				+ "game_lose,played_games.game_played AS game_played,u_g_p.total AS game_in_progress_total FROM users JOIN played_games"
+				+ " ON users.id = played_games.user_id LEFT JOIN u_g_p ON users.id = u_g_p.user_id;";
 
 		try (Connection conn = getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
 			ResultSet rs = ps.executeQuery();

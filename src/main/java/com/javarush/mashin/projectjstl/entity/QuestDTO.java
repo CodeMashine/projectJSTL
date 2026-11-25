@@ -32,7 +32,7 @@ public class QuestDTO {
 		if (stepId == null) {
 			stepId = getFirstQuestionId();
 		}
-		;
+
 		QuestionDTO question = quest.get(stepId);
 		return question;
 	}

@@ -1,31 +1,35 @@
 package com.javarush.mashin.projectjstl.entity;
 
-public class QuestEntity implements Entity{
+import jakarta.persistence.Column;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Entity;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = "quests")
+@NoArgsConstructor
+@AllArgsConstructor
+@Getter
+@Setter
+
+public class QuestEntity {
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	int id;
+
+	@Column(name="quest_name")
 	String name;
+
+	@Column(name="quest_xml")
 	String rawQuestXml;
+
+	@Column(name="quest_json")
 	String rawQuestJson;
 
-	public QuestEntity(int id, String name, String rawQuestXml, String rawQuestJson) {
-		this.id = id;
-		this.name = name;
-		this.rawQuestJson = rawQuestJson;
-		this.rawQuestXml = rawQuestXml;
-	}
-
-	public int getId() {
-		return id;
-	}
-
-	public String getName() {
-		return name;
-	}
-
-	public String getRawQuestJson() {
-		return rawQuestJson;
-	}
-
-	public String getRawQuestXml() {
-		return rawQuestXml;
-	}
 }
