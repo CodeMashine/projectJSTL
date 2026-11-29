@@ -2,6 +2,7 @@ package com.javarush.mashin.projectjstl.repository;
 
 import com.javarush.mashin.projectjstl.controllers.MyHibernate;
 import com.javarush.mashin.projectjstl.entity.QuestEntity;
+import com.javarush.mashin.projectjstl.entity.UserEntity;
 import com.javarush.mashin.projectjstl.exception.ProjectJSTLException;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
@@ -44,12 +45,13 @@ public class QuestRepositoryHibernate {
 		}
 	}
 
-	public void saveQuest(String questName, String questXML, String questJson) {
+	public void saveQuest(String questName,Integer authorId, String questXML, String questJson) {
 		Session session = myHibernate.getSession();
 		Transaction tr = session.beginTransaction();
 		try (session) {
 			QuestEntity questEntity = new QuestEntity();
 			questEntity.setName(questName);
+			questEntity.setAuthor(session.find(UserEntity.class, authorId));
 			questEntity.setRawQuestJson(questJson);
 			questEntity.setRawQuestXml(questXML);
 			session.persist(questEntity);

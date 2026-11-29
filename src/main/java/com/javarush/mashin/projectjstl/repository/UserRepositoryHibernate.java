@@ -3,26 +3,17 @@ package com.javarush.mashin.projectjstl.repository;
 import com.javarush.mashin.projectjstl.controllers.MyHibernate;
 import com.javarush.mashin.projectjstl.entity.ROLE;
 import com.javarush.mashin.projectjstl.entity.UserEntity;
-import com.javarush.mashin.projectjstl.entity.UserStatEntity;
 import com.javarush.mashin.projectjstl.exception.ProjectJSTLException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.query.MutationQuery;
 import org.hibernate.query.Query;
-
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 
-public class UserRepositoryHibernate extends Repository {
+public class UserRepositoryHibernate{
 
 	MyHibernate myHibernate;
 
 	public UserRepositoryHibernate(MyHibernate myHibernate) {
-		init();
 		this.myHibernate = myHibernate;
 	}
 
@@ -43,7 +34,6 @@ public class UserRepositoryHibernate extends Repository {
 			}
 		}
 	}
-
 
 	public void deleteUser(int id) {
 		Session session = myHibernate.getSession();
@@ -109,32 +99,20 @@ public class UserRepositoryHibernate extends Repository {
 //		}
 //	}
 
-	public List<UserStatEntity> getAllUserStat() {
-		String sql = "WITH u_g_p AS (SELECT user_id, COUNT(*) AS total FROM game_in_progress GROUP BY user_id) SELECT "
-				+ "users.id AS id, users.role AS role ,users.name AS name,played_games.game_win AS game_win," +
-				"played_games.game_lose   AS " + "game_lose,played_games.game_played AS game_played,u_g_p.total AS " + "game_in_progress_total FROM users JOIN played_games" + " ON users.id = played_games.user_id LEFT " + "JOIN u_g_p ON users.id = u_g_p.user_id;";
-
-		try (Connection conn = getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
-			ResultSet rs = ps.executeQuery();
-			List<UserStatEntity> list = new ArrayList<>();
-			while (rs.next()) {
-				String name = rs.getString("name");
-				String role = rs.getString("role");
-				int gameWin = rs.getInt("game_win");
-				int gameLose = rs.getInt("game_lose");
-				int gameTotal = rs.getInt("game_played");
-				int gameInProgresTotal = rs.getInt("game_in_progress_total");
-				list.add(new UserStatEntity(name, role, gameWin, gameLose, gameTotal, gameInProgresTotal));
-			}
-			return list;
-		} catch (SQLException e) {
-			throw new ProjectJSTLException(e);
-		}
+	public List<UserEntity> getAllUser(Session session) {
+			Query<UserEntity> query = session.createQuery("select u from UserEntity u", UserEntity.class);
+			return query.list();
 	}
 
-	public List<UserEntity> getAll() {
-		try (Session s = myHibernate.getSession()) {
-			return s.createQuery("from UserEntity", UserEntity.class).list();
+	public List<UserEntity> getAllEntities() {
+		Session session = myHibernate.getSession();
+		Transaction tr = session.beginTransaction();
+		try(session) {
+			tr.commit();
+			return session.createQuery("from UserEntity", UserEntity.class).list();
+		} catch (Exception e) {
+			tr.rollback();
+			throw new ProjectJSTLException(e);
 		}
 	}
 }

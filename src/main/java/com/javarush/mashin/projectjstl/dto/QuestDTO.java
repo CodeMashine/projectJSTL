@@ -1,30 +1,23 @@
 package com.javarush.mashin.projectjstl.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
+
 public class QuestDTO {
-	private Map<String, QuestionDTO> quest = new LinkedHashMap<>();
-	private String questName;
 	private int questId;
-
-	public QuestDTO(int questId, String questName, Map<String, QuestionDTO> quest) {
-		this.questId = questId;
-		this.questName = questName;
-		this.quest = quest;
-	}
-
-	public String getQuestName() {
-		return questName;
-	}
-
-	public int getQuestId() {
-		return questId;
-	}
-
-	public Map<String, QuestionDTO> getQuest() {
-		return quest;
-	}
+	private String authorName;
+	private String questName;
+	private Map<String, QuestionDTO> quest = new LinkedHashMap<>();
 
 	public QuestionDTO getQuestion(String stepId) {
 		if (stepId == null) {
@@ -34,16 +27,6 @@ public class QuestDTO {
 		QuestionDTO question = quest.get(stepId);
 		return question;
 	}
-
-	public QuestionDTO getQuestion(int id) {
-		QuestionDTO question = quest.get(id);
-		return question;
-	}
-
-	public void setQuest(Map<String, QuestionDTO> quest) {
-		this.quest = quest;
-	}
-
 	private String getFirstQuestionId() {
 		return quest.keySet().iterator().next();
 	}

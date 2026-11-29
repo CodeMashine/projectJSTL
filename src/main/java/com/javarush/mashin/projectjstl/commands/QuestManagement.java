@@ -11,7 +11,7 @@ public class QuestManagement implements Command {
 	@Override
 	public String doGet(HttpServletRequest req) {
 		QuestService questService = BeanFactory.getBean(QuestService.class);
-		Map<Integer, String> quests = questService.getAllQuests();
+		Map<Integer, String[]> quests = questService.getAllQuests();
 		req.setAttribute("quests", quests);
 		return getView();
 	}

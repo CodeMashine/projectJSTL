@@ -34,7 +34,6 @@ public class GameInProgressRepositoryHibernate {
 				tr.rollback();
 				throw new ProjectJSTLException("Error while setting gameInProgress", e);
 			}
-
 		}
 	}
 
@@ -56,8 +55,14 @@ public class GameInProgressRepositoryHibernate {
 
 		}
 	}
+	public List<GameInProgressEntity> getAllGameInProgressById(Session session, int userId) {
+			Query<GameInProgressEntity> query = session.createQuery("from GameInProgressEntity where userId=:userId",
+					GameInProgressEntity.class);
+			query.setParameter("userId", userId);
+			return query.getResultList();
+	}
 
-	public List<GameInProgressEntity> getAllGameInProgressById(int userId) {
+	public List<GameInProgressEntity> getAllGameInProgressById( int userId) {
 		Session session = myHibernate.getSession();
 		Transaction tr = session.beginTransaction();
 		try (session) {

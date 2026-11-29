@@ -6,7 +6,6 @@ App.toolbarManager = class {
 
     init() {
         this.toolbar.addItem('Add Block', null, () => {
-            console.log(this.graph);
             const parent = this.graph.getDefaultParent();
             this.graph.getModel().beginUpdate();
             try {
@@ -67,6 +66,7 @@ App.toolbarManager = class {
 
             if (response.ok) {
                 console.log('Quest saved');
+                window.location.href = response.url;
             } else {
                 console.error('Error quest save:', response.statusText);
             }
@@ -126,5 +126,6 @@ App.toolbarManager = class {
         let questIdInlet = document.querySelector(".quest-id-inlet");
         return questIdInlet != null ? parseInt(questIdInlet.innerText) : null;
     }
+
 }
 

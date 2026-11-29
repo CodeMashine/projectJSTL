@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "users" , schema = "public")
+@Table(name = "users", schema = "public")
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
@@ -25,7 +25,7 @@ public class UserEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int id;
+	private Integer id;
 
 	@Column(name = "name")
 	private String name;
@@ -33,7 +33,7 @@ public class UserEntity {
 	@Column(name = "password")
 	private String password;
 
-	@JoinColumn(name = "value")
+	@JoinColumn(name = "role")
 	@Enumerated(EnumType.STRING)
 	private ROLE role;
 

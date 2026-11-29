@@ -21,7 +21,8 @@
                 <tbody>
                 <c:forEach var="quest" items="${requestScope.quests.entrySet()}">
                     <tr>
-                        <td>${quest.getValue()}</td>
+                        <td>${quest.getValue()[0]}</td>
+                        <td>${quest.getValue()[1]}</td>
                         <td><a href="${pageContext.request.contextPath}/quest-editor?questId=${quest.getKey()}"
                                class="btn btn-primary btn-sm">Edit</a></td>
                         <td><a class="btn btn-primary btn-sm delete-quest" data-questId="${quest.getKey()}">Delete</a>

@@ -69,7 +69,7 @@ public class PlayedGamesRepositoryHibernate {
 		}
 	}
 
-	private PlayedGamesEntity getPlayedGamesEntityById(Session session, int userId) {
+	public PlayedGamesEntity getPlayedGamesEntityById(Session session, int userId) {
 		String hql = "select p from PlayedGamesEntity p where userId=:userId";
 		Query<PlayedGamesEntity> query = session.createQuery(hql, PlayedGamesEntity.class);
 		query.setParameter("userId", userId);

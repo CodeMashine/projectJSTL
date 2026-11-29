@@ -28,7 +28,6 @@
                 <div class="toolbar-container border rounded mb-2 p-2 bg-light bg-opacity-25 border"></div>
                 <form class="edit-Form p-3 border rounded bg-light bg-opacity-25 shadow-sm flex-grow-1"
                       style="border-color: #333 !important;">
-                    <!-- Текст блока -->
                     <div class="mb-3">
                         <label for="stepName" class="form-label fw-bold">Step name:</label>
                         <input id="stepName" name="stepName" class="form-control stepName" rows="1"
@@ -62,8 +61,6 @@
                             <label class="form-check-label" for="statusLose">Lose</label>
                         </div>
                     </div>
-
-                    <!-- Кнопка отправки -->
                     <button type="submit" class="btn btn-primary w-100">Save</button>
                 </form>
             </div>

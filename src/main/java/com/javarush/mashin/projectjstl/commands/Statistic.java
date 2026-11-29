@@ -1,6 +1,6 @@
 package com.javarush.mashin.projectjstl.commands;
 
-import com.javarush.mashin.projectjstl.entity.UserStatEntity;
+import com.javarush.mashin.projectjstl.dto.UserDTO;
 import com.javarush.mashin.projectjstl.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -14,7 +14,7 @@ public class Statistic implements Command {
 
 	@Override
 	public String doGet(HttpServletRequest req) {
-		List<UserStatEntity> users = userService.getUsersStatistic() ;
+		List<UserDTO> users = userService.getUsersStatistic() ;
 		req.setAttribute("usersStatistic", users);
 		return getView();
 	}

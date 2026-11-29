@@ -6,12 +6,6 @@
                       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd"
         objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
 
-
-<!--    "CREATE TABLE if NOT EXISTS game_in_progress(id serial PRIMARY KEY,user_id "-->
-<!--    + "INT REFERENCES users(id) ON DELETE CASCADE ,quest_id INT NOT NULL REFERENCES quests(id)  ON DELETE "-->
-<!--    + "CASCADE,step_id VARCHAR(10) NOT NULL,UNIQUE (user_id, " + "quest_id) );";-->
-
-
     <changeSet id="29-11-add-game_in_progress-table" author="mashin">
         <createTable tableName="game_in_progress">
             <column name="id" type="INT" autoIncrement="true">

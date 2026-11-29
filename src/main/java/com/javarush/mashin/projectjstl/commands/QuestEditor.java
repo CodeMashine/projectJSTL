@@ -17,6 +17,7 @@ public class QuestEditor implements Command {
 			Integer questId = Integer.parseInt(questIdRaw);
 			QuestEntity questEntity = questService.getQuestEntity(questId);
 			req.setAttribute("questId", questEntity.getId());
+//			req.setAttribute("authorId", questEntity.getAuthor().getId());
 			req.setAttribute("questName", questEntity.getName());
 			req.setAttribute("questXML", questEntity.getRawQuestXml());
 		}

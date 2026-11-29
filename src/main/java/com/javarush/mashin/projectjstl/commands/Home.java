@@ -17,7 +17,7 @@ public class Home implements Command {
 
 		if (userDTO != null) {
 			QuestService questService = BeanFactory.getBean(QuestService.class);
-			Map<Integer, String> quests = questService.getAllQuests();
+			Map<Integer, String[]> quests = questService.getAllQuests();
 			req.setAttribute("quests", quests);
 		}
 
