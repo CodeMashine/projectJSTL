@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+
+    <!--	String createQuestTable = "CREATE TABLE IF NOT EXISTS quests(" + "id SERIAL PRIMARY KEY" + ",quest_name "-->
+    <!--				+ "VARCHAR(30) NOT NULL" + ",quest_xml TEXT NOT NULL, quest_json TEXT NOT NULL)";-->
+
+
+    <changeSet id="29-11-quests-table" author="mashin">
+        <createTable tableName="quests">
+            <column name="id" type="INT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="quests_pkey"/>
+            </column>
+            <column name="author_id" type="INT" >
+                <constraints nullable="true"/>
+            </column>
+            <column name="quest_name" type="VARCHAR(128)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="quest_xml" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="quest_json" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+     <changeSet id="29-11-author-quest" author="mashin">
+        <addForeignKeyConstraint baseColumnNames="author_id"
+                                 baseTableName="quests"
+                                 constraintName="fk_users_quests"
+                                 onDelete="SET NULL"
+                                 onUpdate="CASCADE"
+                                 referencedColumnNames="id"
+                                 referencedTableName="users"/>
+    </changeSet>
+</databaseChangeLog>

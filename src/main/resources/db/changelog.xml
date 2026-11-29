@@ -6,6 +6,9 @@
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
 
     <include file="/db/history/2026/11/27-11-role.xml" relativeToChangelogFile="false"/>
-<!--    <include file="/db/history/2026/11/27-11-users.xml" relativeToChangelogFile="false" />-->
+    <include file="/db/history/2026/11/27-11-users.xml" relativeToChangelogFile="false" />
+    <include file="/db/history/2026/11/29-11-played_games.xml" relativeToChangelogFile="false" />
+    <include file="/db/history/2026/11/29-11-quests.xml" relativeToChangelogFile="false" />
+    <include file="/db/history/2026/11/29-11-game_in_progress.xml" relativeToChangelogFile="false" />
 
 </databaseChangeLog>
