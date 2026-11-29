@@ -1,7 +1,5 @@
 package com.javarush.mashin.projectjstl.repository;
 
-import com.javarush.mashin.projectjstl.entity.Entity;
-import com.javarush.mashin.projectjstl.entity.QuestEntity;
 import com.javarush.mashin.projectjstl.exception.ProjectJSTLException;
 
 import java.sql.Connection;
@@ -10,11 +8,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.util.List;
 
 public abstract class Repository {
 
-	protected String url = "jdbc:postgresql://localhost:9999/postgres";
+	protected String url = "jdbc:postgresql://localhost:9999/quest_app_db";
 	protected String user = "postgres";
 	protected String password = "postgres";
 

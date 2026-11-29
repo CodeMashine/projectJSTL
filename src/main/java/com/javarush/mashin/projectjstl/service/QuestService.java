@@ -1,7 +1,7 @@
 package com.javarush.mashin.projectjstl.service;
-import com.javarush.mashin.projectjstl.entity.QuestDTO;
+import com.javarush.mashin.projectjstl.dto.QuestDTO;
 import com.javarush.mashin.projectjstl.entity.QuestEntity;
-import com.javarush.mashin.projectjstl.entity.QuestionDTO;
+import com.javarush.mashin.projectjstl.dto.QuestionDTO;
 import com.javarush.mashin.projectjstl.questParser.QuestJsonParser;
 import com.javarush.mashin.projectjstl.repository.QuestRepository;
 

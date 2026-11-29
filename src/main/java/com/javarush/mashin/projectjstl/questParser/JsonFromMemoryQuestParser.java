@@ -2,7 +2,7 @@ package com.javarush.mashin.projectjstl.questParser;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.javarush.mashin.projectjstl.entity.QuestionDTO;
+import com.javarush.mashin.projectjstl.dto.QuestionDTO;
 import com.javarush.mashin.projectjstl.exception.ProjectJSTLException;
 
 import java.io.IOException;

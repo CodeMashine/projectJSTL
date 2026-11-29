@@ -1,6 +1,5 @@
 package com.javarush.mashin.projectjstl.commands;
 
-import com.javarush.mashin.projectjstl.entity.UserStatDTO;
 import com.javarush.mashin.projectjstl.entity.UserStatEntity;
 import com.javarush.mashin.projectjstl.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;

@@ -1,4 +1,4 @@
-package com.javarush.mashin.projectjstl.entity;
+package com.javarush.mashin.projectjstl.dto;
 
 public class QuestionDTO {
 	private String id ;

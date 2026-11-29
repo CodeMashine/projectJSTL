@@ -1,5 +1,6 @@
-package com.javarush.mashin.projectjstl.entity;
+package com.javarush.mashin.projectjstl.dto;
 
+import com.javarush.mashin.projectjstl.entity.ROLE;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -7,7 +8,6 @@ import lombok.Setter;
 
 import java.util.HashMap;
 import java.util.Map;
-
 
 @NoArgsConstructor
 @AllArgsConstructor

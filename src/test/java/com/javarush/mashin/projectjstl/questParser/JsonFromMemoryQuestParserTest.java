@@ -1,6 +1,6 @@
 package com.javarush.mashin.projectjstl.questParser;
 
-import com.javarush.mashin.projectjstl.entity.QuestionDTO;
+import com.javarush.mashin.projectjstl.dto.QuestionDTO;
 import com.javarush.mashin.projectjstl.exception.ProjectJSTLException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

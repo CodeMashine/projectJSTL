@@ -1,7 +1,7 @@
 package com.javarush.mashin.projectjstl.commands;
 
 import com.javarush.mashin.projectjstl.entity.ROLE;
-import com.javarush.mashin.projectjstl.entity.UserDTO;
+import com.javarush.mashin.projectjstl.dto.UserDTO;
 import com.javarush.mashin.projectjstl.service.UserService;
 import com.javarush.mashin.projectjstl.util.Urls;
 import jakarta.servlet.http.HttpServletRequest;

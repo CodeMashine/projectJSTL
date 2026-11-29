@@ -21,15 +21,15 @@ import lombok.Setter;
 public class QuestEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	int id;
+	private int id;
 
 	@Column(name="quest_name")
-	String name;
+	private String name;
 
 	@Column(name="quest_xml")
-	String rawQuestXml;
+	private String rawQuestXml;
 
 	@Column(name="quest_json")
-	String rawQuestJson;
+	private String rawQuestJson;
 
 }

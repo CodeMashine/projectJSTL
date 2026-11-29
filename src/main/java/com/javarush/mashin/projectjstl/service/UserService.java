@@ -3,7 +3,7 @@ package com.javarush.mashin.projectjstl.service;
 import com.javarush.mashin.projectjstl.entity.GameInProgressEntity;
 import com.javarush.mashin.projectjstl.entity.PlayedGamesEntity;
 import com.javarush.mashin.projectjstl.entity.ROLE;
-import com.javarush.mashin.projectjstl.entity.UserDTO;
+import com.javarush.mashin.projectjstl.dto.UserDTO;
 import com.javarush.mashin.projectjstl.entity.UserEntity;
 import com.javarush.mashin.projectjstl.entity.UserStatEntity;
 import com.javarush.mashin.projectjstl.repository.GameInProgressRepositoryHibernate;
@@ -28,9 +28,9 @@ public class UserService {
 	}
 
 	public int addUser(String username, String password, ROLE role) {
-		int userId = userRepository.createUser(username, password, role.name());
-		playedGamesRepository.addUser(userId);
-		return userId;
+		UserEntity user = userRepository.createUser(username, password, role.name());
+		playedGamesRepository.addUser(user.getId());
+		return user.getId();
 	}
 
 	public void addLoseGame(UserDTO user, int questId) {
@@ -58,7 +58,6 @@ public class UserService {
 		}
 		return null;
 	}
-
 
 	public List<UserStatEntity> getUsersStatistic() {
 		return userRepository.getAllUserStat();
@@ -111,7 +110,7 @@ public class UserService {
 	private UserDTO getDTOFromEntity(UserEntity userEntity) {
 		int id = userEntity.getId();
 		String name = userEntity.getName();
-		ROLE role = ROLE.valueOf(userEntity.getRole());
+		ROLE role = userEntity.getRole();
 		return new UserDTO(id, name, role);
 	}
 

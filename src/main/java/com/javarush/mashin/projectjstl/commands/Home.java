@@ -1,7 +1,7 @@
 package com.javarush.mashin.projectjstl.commands;
 
 import com.javarush.mashin.projectjstl.config.BeanFactory;
-import com.javarush.mashin.projectjstl.entity.UserDTO;
+import com.javarush.mashin.projectjstl.dto.UserDTO;
 import com.javarush.mashin.projectjstl.service.QuestService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;

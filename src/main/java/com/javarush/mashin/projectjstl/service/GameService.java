@@ -1,15 +1,13 @@
 package com.javarush.mashin.projectjstl.service;
 
-import com.javarush.mashin.projectjstl.entity.QuestDTO;
-import com.javarush.mashin.projectjstl.entity.QuestionDTO;
-import com.javarush.mashin.projectjstl.entity.UserDTO;
+import com.javarush.mashin.projectjstl.dto.QuestDTO;
+import com.javarush.mashin.projectjstl.dto.QuestionDTO;
+import com.javarush.mashin.projectjstl.dto.UserDTO;
 
 public class GameService {
-	private QuestService questService;
 	private UserService userService;
 
-	public GameService(QuestService questService, UserService userService) {
-		this.questService = questService;
+	public GameService(UserService userService) {
 		this.userService = userService;
 	}
 

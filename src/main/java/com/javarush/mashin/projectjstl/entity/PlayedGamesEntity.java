@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -22,7 +24,11 @@ public class PlayedGamesEntity {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
 
-	@Column(name="user_id")
+//	@JoinColumn(name = "user")
+//	@ManyToOne()
+//	private UserEntity user;
+//
+	@Column(name = "user_id")
 	private int userId;
 
 	@Column(name="game_win")

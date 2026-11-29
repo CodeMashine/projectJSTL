@@ -8,6 +8,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -24,16 +25,16 @@ public class UserEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	int id;
+	private int id;
 
 	@Column(name = "name")
-	String name;
+	private String name;
 
 	@Column(name = "password")
-	String password;
+	private String password;
 
-	@Column(name = "role")
+	@JoinColumn(name = "value")
 	@Enumerated(EnumType.STRING)
-	String role;
+	private ROLE role;
 
 }

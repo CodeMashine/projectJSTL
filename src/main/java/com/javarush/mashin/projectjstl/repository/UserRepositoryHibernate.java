@@ -1,6 +1,7 @@
 package com.javarush.mashin.projectjstl.repository;
 
 import com.javarush.mashin.projectjstl.controllers.MyHibernate;
+import com.javarush.mashin.projectjstl.entity.ROLE;
 import com.javarush.mashin.projectjstl.entity.UserEntity;
 import com.javarush.mashin.projectjstl.entity.UserStatEntity;
 import com.javarush.mashin.projectjstl.exception.ProjectJSTLException;
@@ -22,28 +23,20 @@ public class UserRepositoryHibernate extends Repository {
 
 	public UserRepositoryHibernate(MyHibernate myHibernate) {
 		init();
-		checkOrCreateTable();
 		this.myHibernate = myHibernate;
 	}
 
-	private void checkOrCreateTable() {
-		String createUserTable =
-				"CREATE TABLE if NOT EXISTS users(id serial PRIMARY KEY,NAME VARCHAR(30) NOT NULL," + "password " +
-						"VARCHAR(30) NOT NULL,role VARCHAR(10) CHECK ( role IN ('USER', 'ADMIN')));";
-		executeMyQuery(createUserTable);
-	}
-
-	public int createUser(String username, String password, String role) {
+	public UserEntity createUser(String username, String password, String role) {
 		try (Session session = myHibernate.getSession()) {
 			Transaction tr = session.beginTransaction();
 			try {
 				UserEntity userEntity = new UserEntity();
 				userEntity.setName(username);
 				userEntity.setPassword(password);
-				userEntity.setRole(role);
+				userEntity.setRole(ROLE.valueOf(role));
 				session.persist(userEntity);
 				tr.commit();
-				return userEntity.getId();
+				return userEntity;
 			} catch (Exception e) {
 				tr.rollback();
 				throw new ProjectJSTLException(e);
@@ -70,12 +63,16 @@ public class UserRepositoryHibernate extends Repository {
 		try (Session session = myHibernate.getSession()) {
 			Transaction tr = session.beginTransaction();
 			try {
-				MutationQuery query = session.createMutationQuery("UPDATE UserEntity SET name=:name WHERE id=:id");
-				query.setParameter("name", username);
-				query.setParameter("id", id);
-				int res = query.executeUpdate();
+//				MutationQuery query = session.createMutationQuery("UPDATE UserEntity SET name=:name WHERE id=:id");
+//				query.setParameter("name", username);
+//				query.setParameter("id", id);
+//				int res = query.executeUpdate();
+//				return res;
+				//same
+				UserEntity user = session.find(UserEntity.class, id);
+				user.setName(username);
 				tr.commit();
-				return res;
+				return user.getId();
 			} catch (Exception e) {
 				if (tr.isActive()) {
 					tr.rollback();
@@ -87,8 +84,8 @@ public class UserRepositoryHibernate extends Repository {
 
 	public UserEntity getByName(String name) {
 		try (Session s = myHibernate.getSession()) {
-			Query<UserEntity> query =  s.createQuery("from UserEntity where name = :name", UserEntity.class).setParameter("name",
-					name);
+			Query<UserEntity> query = s.createQuery("from UserEntity where name = :name",
+					UserEntity.class).setParameter("name", name);
 			UserEntity res = query.uniqueResult();
 			return res;
 		} catch (Exception e) {

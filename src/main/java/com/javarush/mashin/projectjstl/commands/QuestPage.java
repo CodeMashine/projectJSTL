@@ -1,8 +1,8 @@
 package com.javarush.mashin.projectjstl.commands;
 
-import com.javarush.mashin.projectjstl.entity.QuestDTO;
-import com.javarush.mashin.projectjstl.entity.QuestionDTO;
-import com.javarush.mashin.projectjstl.entity.UserDTO;
+import com.javarush.mashin.projectjstl.dto.QuestDTO;
+import com.javarush.mashin.projectjstl.dto.QuestionDTO;
+import com.javarush.mashin.projectjstl.dto.UserDTO;
 import com.javarush.mashin.projectjstl.service.GameService;
 import com.javarush.mashin.projectjstl.service.QuestService;
 import jakarta.servlet.http.HttpServletRequest;

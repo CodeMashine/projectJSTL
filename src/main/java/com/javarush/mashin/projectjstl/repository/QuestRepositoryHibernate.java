@@ -3,8 +3,12 @@ package com.javarush.mashin.projectjstl.repository;
 import com.javarush.mashin.projectjstl.controllers.MyHibernate;
 import com.javarush.mashin.projectjstl.entity.QuestEntity;
 import com.javarush.mashin.projectjstl.exception.ProjectJSTLException;
+import jakarta.persistence.Entity;
+import jakarta.persistence.OneToMany;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+
+import java.util.ArrayList;
 import java.util.List;
 
 public class QuestRepositoryHibernate {
@@ -84,3 +88,4 @@ public class QuestRepositoryHibernate {
 		}
 	}
 }
+

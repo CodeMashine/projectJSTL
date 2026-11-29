@@ -1,7 +1,6 @@
 package com.javarush.mashin.projectjstl.filter;
 
 import com.javarush.mashin.projectjstl.config.BeanFactory;
-import com.javarush.mashin.projectjstl.entity.UserDTO;
 import com.javarush.mashin.projectjstl.service.UserService;
 import com.javarush.mashin.projectjstl.util.Urls;
 import jakarta.servlet.FilterChain;

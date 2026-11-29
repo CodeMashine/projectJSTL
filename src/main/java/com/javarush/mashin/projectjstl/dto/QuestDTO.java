@@ -1,6 +1,5 @@
-package com.javarush.mashin.projectjstl.entity;
+package com.javarush.mashin.projectjstl.dto;
 
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -14,7 +13,6 @@ public class QuestDTO {
 		this.questName = questName;
 		this.quest = quest;
 	}
-
 
 	public String getQuestName() {
 		return questName;
