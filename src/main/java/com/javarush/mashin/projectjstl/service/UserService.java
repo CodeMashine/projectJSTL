@@ -40,8 +40,11 @@ public class UserService {
 
 	public void addLoseGame(UserDTO user, int questId) {
 		int userId = user.getId();
+	// get session
 		removeGameInProgressFromUserDTO(user, questId);
+	// again
 		gameInProgressRepository.removeGameInProgress(userId, questId);
+	// again
 		playedGamesRepository.addLose(userId);
 	}
 

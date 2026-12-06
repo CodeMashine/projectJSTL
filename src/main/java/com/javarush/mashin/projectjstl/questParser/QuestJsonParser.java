@@ -23,8 +23,4 @@ public class QuestJsonParser implements QuestParser {
 			throw new ProjectJSTLException(e);
 		}
 	}
-
-
-
-
 }

@@ -29,33 +29,28 @@ public class FrontController extends HttpServlet {
 
 	@Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		Command command = httpResolver.resolve(req);
-		String componentPath = command.doGet(req);
-		String jsp = getJsp(componentPath);
-
-		if (componentPath.startsWith("redirect:")) {
-			checkRedirect(componentPath, resp);
-			return;
-		}
-		req.getRequestDispatcher(jsp).forward(req, resp);
+		doProccess(req, resp);
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		doProccess(req, resp);
+	}
+
+	private void doProccess(HttpServletRequest req, HttpServletResponse resp) throws IOException, ServletException {
 		Command command = httpResolver.resolve(req);
 		String componentPath = command.doPost(req);
+		String jsp = getJsp(componentPath);
 
 		if (componentPath.startsWith("redirect:")) {
 			checkRedirect(componentPath, resp);
 			return;
 		}
-
-		String jsp = getJsp(componentPath);
 		req.getRequestDispatcher(jsp).forward(req, resp);
 	}
 
 	private String getJsp(String view) {
-		return "WEB-INF/" + view + ".jsp";
+		return "WEB-INF" + view + ".jsp";
 	}
 
 	private void checkRedirect(String componentPath, HttpServletResponse resp) throws IOException {

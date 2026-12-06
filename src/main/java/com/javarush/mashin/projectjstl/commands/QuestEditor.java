@@ -5,7 +5,7 @@ import com.javarush.mashin.projectjstl.service.QuestService;
 import jakarta.servlet.http.HttpServletRequest;
 
 public class QuestEditor implements Command {
-	QuestService questService;
+	private QuestService questService;
 	public QuestEditor(QuestService questService) {
 		this.questService = questService;
 	}
@@ -17,7 +17,6 @@ public class QuestEditor implements Command {
 			Integer questId = Integer.parseInt(questIdRaw);
 			QuestEntity questEntity = questService.getQuestEntity(questId);
 			req.setAttribute("questId", questEntity.getId());
-//			req.setAttribute("authorId", questEntity.getAuthor().getId());
 			req.setAttribute("questName", questEntity.getName());
 			req.setAttribute("questXML", questEntity.getRawQuestXml());
 		}

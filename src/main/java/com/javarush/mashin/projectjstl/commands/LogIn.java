@@ -7,7 +7,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
 public class LogIn implements Command {
-	UserService userService;
+	private UserService userService;
 
 	public LogIn(UserService userService) {
 		this.userService = userService;

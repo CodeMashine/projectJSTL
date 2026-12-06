@@ -31,7 +31,6 @@ public class EditProfile implements Command {
 
 		if(currentId == idToEdit) {
 			currentUser.setName(nameToEdit);
-//			session.setAttribute("user", editedUser);
 		}
 		req.setAttribute("newName", nameToEdit);
 		return this.getView();

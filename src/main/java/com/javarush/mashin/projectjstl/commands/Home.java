@@ -9,6 +9,11 @@ import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 
 public class Home implements Command {
+	private QuestService questService;
+
+	public Home(QuestService questService) {
+		this.questService = questService;
+	}
 
 	@Override
 	public String doGet(HttpServletRequest req) {
@@ -16,12 +21,9 @@ public class Home implements Command {
 		UserDTO userDTO = (UserDTO)session.getAttribute("user");
 
 		if (userDTO != null) {
-			QuestService questService = BeanFactory.getBean(QuestService.class);
 			Map<Integer, String[]> quests = questService.getAllQuests();
 			req.setAttribute("quests", quests);
 		}
-
-
 		return getView();
 	}
 }

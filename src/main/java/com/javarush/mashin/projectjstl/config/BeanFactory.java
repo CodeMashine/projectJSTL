@@ -12,25 +12,33 @@ public class BeanFactory {
 		throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
 	}
 
-	private static final Map<Class<?>, Object> beanMap = new ConcurrentHashMap<>();
+	private static final Map<Class<?>, Object> BEAN_MAP = new ConcurrentHashMap<>();
 
-	public static synchronized <T> T getBean(Class<T> clazz) {
-		if (!beanMap.containsKey(clazz)) {
-			Constructor<?> constructor = clazz.getConstructors()[0];
-			constructor.setAccessible(true);
-			Class<?>[] parameterTypes = constructor.getParameterTypes();
-			Object[] parameters = new Object[parameterTypes.length];
-			for (int i = 0; i < parameterTypes.length; i++) {
-				parameters[i] = getBean(parameterTypes[i]);
-			}
+	public static <T> T getBean(Class<T> clazz) {
 
-			try {
-				beanMap.put(clazz, constructor.newInstance(parameters));
-			} catch (InvocationTargetException | InstantiationException | IllegalAccessException e) {
-				throw new ProjectJSTLException("Create bean exception", e);
-			}
+		if (!BEAN_MAP.containsKey(clazz)) {
+			createBean(clazz);
 		}
-		return (T) beanMap.get(clazz);
+		return clazz.cast(BEAN_MAP.get(clazz));
 	}
+
+	private static synchronized void createBean(Class<?> clazz) {
+		if (BEAN_MAP.containsKey(clazz)) {
+			return;
+		}
+		Constructor<?> constructor = clazz.getConstructors()[0];
+		constructor.setAccessible(true);
+		Class<?>[] parameterTypes = constructor.getParameterTypes();
+		Object[] parameters = new Object[parameterTypes.length];
+		for (int i = 0; i < parameterTypes.length; i++) {
+			parameters[i] = getBean(parameterTypes[i]);
+		}
+		try {
+			BEAN_MAP.put(clazz, constructor.newInstance(parameters));
+		} catch (InvocationTargetException | InstantiationException | IllegalAccessException e) {
+			throw new ProjectJSTLException("Create bean exception", e);
+		}
+	}
+
 
 }

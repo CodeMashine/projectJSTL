@@ -7,6 +7,11 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.util.Map;
 
 public class QuestManagement implements Command {
+	private QuestService questService;
+
+	public QuestManagement(QuestService questService) {
+		this.questService = questService;
+	}
 
 	@Override
 	public String doGet(HttpServletRequest req) {

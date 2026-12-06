@@ -7,7 +7,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 
 public class EditUsers implements Command {
-	UserService userService;
+	private UserService userService;
 	public EditUsers(UserService userService) {
 		this.userService = userService;
 	}

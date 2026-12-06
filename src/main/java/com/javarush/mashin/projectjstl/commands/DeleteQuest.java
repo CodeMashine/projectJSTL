@@ -5,8 +5,8 @@ import com.javarush.mashin.projectjstl.util.Urls;
 import jakarta.servlet.http.HttpServletRequest;
 
 public class DeleteQuest implements Command {
+	private QuestService questService;
 
-	QuestService questService;
 	public DeleteQuest(QuestService questService) {
 		this.questService = questService;
 	}

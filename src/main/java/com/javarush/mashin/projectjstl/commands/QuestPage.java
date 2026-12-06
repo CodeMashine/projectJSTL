@@ -9,8 +9,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
 public class QuestPage implements Command {
-	QuestService questService;
-	GameService gameService;
+	private QuestService questService;
+	private GameService gameService;
 
 	public QuestPage(QuestService questService, GameService gameService) {
 		this.questService = questService;
@@ -58,6 +58,4 @@ public class QuestPage implements Command {
 		}
 		return questName;
 	}
-
-
 }
