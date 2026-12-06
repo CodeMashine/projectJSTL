@@ -12,7 +12,8 @@ public class MyHibernate {
 	}
 
 	public Session getSession() {
-		return sessionFactory.openSession();
+		Session session = sessionFactory.openSession();
+		return session;
 	}
 
 	public void close() {

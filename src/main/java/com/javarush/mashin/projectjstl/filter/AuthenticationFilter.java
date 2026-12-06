@@ -15,7 +15,7 @@ import java.io.IOException;
 
 @WebFilter({Urls.LOGIN})
 public class AuthenticationFilter extends HttpFilter {
-
+	private UserService userService = BeanFactory.getBean(UserService.class);
 
 	@Override
 	protected void doFilter(HttpServletRequest req, HttpServletResponse res, FilterChain chain) throws IOException,
@@ -23,7 +23,6 @@ public class AuthenticationFilter extends HttpFilter {
 		if (req.getMethod().equals("GET")) {
 			chain.doFilter(req, res);
 		} else {
-			UserService userService = BeanFactory.getBean(UserService.class);
 			HttpSession session = req.getSession();
 			String username = req.getParameter("name");
 			String password = req.getParameter("password");

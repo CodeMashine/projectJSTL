@@ -39,6 +39,4 @@ public class BeanFactory {
 			throw new ProjectJSTLException("Create bean exception", e);
 		}
 	}
-
-
 }

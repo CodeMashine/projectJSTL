@@ -1,10 +1,14 @@
 package com.javarush.mashin.projectjstl.service;
 
+import com.javarush.mashin.projectjstl.controllers.MyHibernate;
 import com.javarush.mashin.projectjstl.dto.QuestDTO;
 import com.javarush.mashin.projectjstl.entity.QuestEntity;
 import com.javarush.mashin.projectjstl.dto.QuestionDTO;
+import com.javarush.mashin.projectjstl.exception.ProjectJSTLException;
 import com.javarush.mashin.projectjstl.questParser.QuestJsonParser;
 import com.javarush.mashin.projectjstl.repository.QuestRepositoryHibernate;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
 
 import java.util.HashMap;
 import java.util.List;
@@ -13,45 +17,97 @@ import java.util.Map;
 public class QuestService {
 	QuestRepositoryHibernate questRepository;
 	QuestJsonParser questJsonParser;
+	MyHibernate myHibernate;
 
-	public QuestService(QuestRepositoryHibernate questRepository, QuestJsonParser questJsonParser) {
+	public QuestService(QuestRepositoryHibernate questRepository, QuestJsonParser questJsonParser,
+						MyHibernate myHibernate) {
 		this.questRepository = questRepository;
 		this.questJsonParser = questJsonParser;
+		this.myHibernate = myHibernate;
 	}
 
 	public QuestDTO getQuest(int id) {
-		QuestEntity rawQuest = questRepository.getById(id);
-		String questName = rawQuest.getName();
-		int questId = rawQuest.getId();
-		String authorName = rawQuest.getAuthor().getName();
-		String questJson = rawQuest.getRawQuestJson();
-		Map<String, QuestionDTO> questMap = questJsonParser.parse(questJson);
-		return new QuestDTO(questId, authorName, questName, questMap);
+		Session session = myHibernate.getSession();
+		Transaction transaction = session.beginTransaction();
+		try (session) {
+			QuestEntity rawQuest = questRepository.getById(session, id);
+			String questName = rawQuest.getName();
+			int questId = rawQuest.getId();
+			String authorName = rawQuest.getAuthor().getName();
+			String questJson = rawQuest.getRawQuestJson();
+			Map<String, QuestionDTO> questMap = questJsonParser.parse(questJson);
+			transaction.commit();
+			return new QuestDTO(questId, authorName, questName, questMap);
+		} catch (Exception e) {
+			transaction.rollback();
+			throw new ProjectJSTLException(e);
+		}
 	}
 
 	public QuestEntity getQuestEntity(int id) {
-		return questRepository.getById(id);
+		Session session = myHibernate.getSession();
+		Transaction transaction = session.beginTransaction();
+		try (session) {
+			QuestEntity rawQuest = questRepository.getById(session, id);
+			transaction.commit();
+			return rawQuest;
+		} catch (Exception e) {
+			transaction.rollback();
+			throw new ProjectJSTLException(e);
+		}
 	}
 
 	public Map<Integer, String[]> getAllQuests() {
-		List<QuestEntity> rawQuestList = questRepository.getAll();
-		Map<Integer, String[]> questMap = new HashMap<>();
-		for (QuestEntity rawQuest : rawQuestList) {
-			String[] names = {rawQuest.getName() , rawQuest.getAuthor().getName() };
-			questMap.put(rawQuest.getId(), names);
+		Session session = myHibernate.getSession();
+		Transaction transaction = session.beginTransaction();
+		try (session) {
+			List<QuestEntity> rawQuestList = questRepository.getAll(session);
+			Map<Integer, String[]> questMap = new HashMap<>();
+			for (QuestEntity rawQuest : rawQuestList) {
+				String[] names = {rawQuest.getName(), rawQuest.getAuthor().getName()};
+				questMap.put(rawQuest.getId(), names);
+			}
+			transaction.commit();
+			return questMap;
+		} catch (Exception e) {
+			transaction.rollback();
+			throw new ProjectJSTLException(e);
 		}
-		return questMap;
 	}
 
 	public void saveQuest(String questName, Integer authorId, String questXml, String Json) {
-		questRepository.saveQuest(questName, authorId, questXml, Json);
+		Session session = myHibernate.getSession();
+		Transaction transaction = session.beginTransaction();
+		try (session) {
+			questRepository.saveQuest(session, questName, authorId, questXml, Json);
+			transaction.commit();
+		} catch (Exception e) {
+			transaction.rollback();
+			throw new ProjectJSTLException(e);
+		}
 	}
 
 	public void updateQuest(int questId, String questName, String questXml, String Json) {
-		questRepository.updateQuest(questId, questName, questXml, Json);
+		Session session = myHibernate.getSession();
+		Transaction transaction = session.beginTransaction();
+		try (session) {
+			questRepository.updateQuest(session, questId, questName, questXml, Json);
+			transaction.commit();
+		} catch (Exception e) {
+			transaction.rollback();
+			throw new ProjectJSTLException(e);
+		}
 	}
 
 	public void deleteQuest(Integer id) {
-		questRepository.deleteQuest(id);
+		Session session = myHibernate.getSession();
+		Transaction transaction = session.beginTransaction();
+		try (session) {
+			questRepository.deleteQuest(session, id);
+			transaction.commit();
+		} catch (Exception e) {
+			transaction.rollback();
+			throw new ProjectJSTLException(e);
+		}
 	}
 }

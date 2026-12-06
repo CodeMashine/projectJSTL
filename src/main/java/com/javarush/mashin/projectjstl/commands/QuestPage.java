@@ -23,6 +23,11 @@ public class QuestPage implements Command {
 		UserDTO user = (UserDTO) session.getAttribute("user");
 
 		Integer questId = getOrDefaultQuestId(req);
+		Integer currentQuestId = (Integer) session.getAttribute("currentQuestId");
+		if (questId != currentQuestId) {
+
+		}
+
 		String nextStep = getOrDefaultQuestStep(req);
 		String previousStep = (String) session.getAttribute("previousStep");
 
@@ -30,7 +35,7 @@ public class QuestPage implements Command {
 		QuestionDTO currentQuestion = quest.getQuestion(nextStep);
 
 		if (!nextStep.equals(previousStep)) {
-			gameService.step(quest, currentQuestion, user );
+			gameService.step(quest, currentQuestion, user);
 			session.setAttribute("previousStep", nextStep);
 		}
 
@@ -49,13 +54,17 @@ public class QuestPage implements Command {
 		return currentStep;
 	}
 
-	// need maybe
 	private Integer getOrDefaultQuestId(HttpServletRequest req) {
-		Integer questName = Integer.valueOf(req.getParameter("questId"));
-		if (questName == null) {
-			questName = 1;
-
+		String rawQuestId = req.getParameter("questId");
+		if (rawQuestId == null || rawQuestId.isEmpty()) {
+			return 1;
 		}
-		return questName;
+		try {
+			Integer questName = Integer.valueOf(rawQuestId);
+			return questName;
+		} catch (NumberFormatException e) {
+			return 1;
+		}
+
 	}
 }

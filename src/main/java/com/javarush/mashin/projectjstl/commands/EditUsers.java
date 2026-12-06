@@ -14,7 +14,7 @@ public class EditUsers implements Command {
 
 	@Override
 	public String doGet(HttpServletRequest req) {
-		List<UserDTO> users = userService.getAllUsers() ;
+		List<UserDTO> users = userService.getAllUsersDTO() ;
 
 		req.setAttribute("editUsersList", users);
 		return getView();
