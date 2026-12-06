@@ -14,7 +14,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 @WebServlet(value = {Urls.ROOT, Urls.HOME, Urls.QUEST_PAGE, Urls.SIGNUP, Urls.LOGOUT, Urls.LOGIN, Urls.STATISTIC,
-		Urls.EDIT_PROFILE, Urls.EDIT_USERS, Urls.DELETE_PROFILE, Urls.QUEST_EDITOR, Urls.QUESTS, Urls.SAVE_QUEST,
+		Urls.EDIT_PROFILE, Urls.EDIT_USERS, Urls.DELETE_PROFILE, Urls.QUEST_EDITOR, Urls.SAVE_QUEST,
 		Urls.QUEST_MANAGEMENT, Urls.DELETE_QUEST})
 public class FrontController extends HttpServlet {
 	private final HttpResolver httpResolver = BeanFactory.getBean(HttpResolver.class);
@@ -29,17 +29,22 @@ public class FrontController extends HttpServlet {
 
 	@Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		doProccess(req, resp);
+		doProcess(req, resp);
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		doProccess(req, resp);
+		doProcess(req, resp);
 	}
 
-	private void doProccess(HttpServletRequest req, HttpServletResponse resp) throws IOException, ServletException {
+	private void doProcess(HttpServletRequest req, HttpServletResponse resp) throws IOException, ServletException {
 		Command command = httpResolver.resolve(req);
-		String componentPath = command.doPost(req);
+		String componentPath;
+		if(req.getMethod().equals("POST")) {
+			componentPath = command.doPost(req);
+		}else  {
+			componentPath = command.doGet(req);
+		}
 		String jsp = getJsp(componentPath);
 
 		if (componentPath.startsWith("redirect:")) {
@@ -58,7 +63,6 @@ public class FrontController extends HttpServlet {
 		resp.setStatus(200);
 		resp.sendRedirect(redirectPath);
 	}
-
 
 	@Override
 	public void destroy() {

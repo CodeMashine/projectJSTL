@@ -15,9 +15,9 @@ public class GameInProgressRepositoryHibernate {
 			gip = new GameInProgressEntity();
 			gip.setUserId(userId);
 			gip.setQuestId(questId);
-			session.persist(gip);
 		}
 		gip.setStepId(stepId);
+		session.persist(gip);
 	}
 
 	public void removeGameInProgress(Session session, int userId, int questId) {

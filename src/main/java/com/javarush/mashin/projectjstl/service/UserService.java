@@ -33,168 +33,179 @@ public class UserService {
 	}
 
 	public int addUser(String username, String password, ROLE role) {
-		Session session = myHibernate.getSession();
-		Transaction transaction = session.beginTransaction();
-		try (session) {
-			UserEntity user = userRepository.createUser(session, username, password, role);
-			playedGamesRepository.addUser(session, user.getId());
-			transaction.commit();
-			return user.getId();
-		} catch (Exception e) {
-			transaction.rollback();
-			throw new ProjectJSTLException(e);
+		try (Session session = myHibernate.getSession()) {
+			Transaction transaction = session.beginTransaction();
+			try {
+				UserEntity user = userRepository.createUser(session, username, password, role);
+				playedGamesRepository.addUser(session, user.getId());
+				transaction.commit();
+				return user.getId();
+			} catch (Exception e) {
+				transaction.rollback();
+				throw new ProjectJSTLException(e);
+			}
 		}
 	}
 
 	public void addLoseGame(UserDTO user, int questId) {
-		Session session = myHibernate.getSession();
-		Transaction transaction = session.beginTransaction();
-		try (session) {
-			int userId = user.getId();
-			removeGameInProgressFromUserDTO(user, questId);
-			gameInProgressRepository.removeGameInProgress(session, userId, questId);
-			playedGamesRepository.addLose(session, userId);
-			transaction.commit();
-		} catch (Exception e) {
-			transaction.rollback();
-			throw new ProjectJSTLException(e);
+		try (Session session = myHibernate.getSession()) {
+			Transaction transaction = session.beginTransaction();
+			try {
+				int userId = user.getId();
+				removeGameInProgressFromUserDTO(user, questId);
+				gameInProgressRepository.removeGameInProgress(session, userId, questId);
+				playedGamesRepository.addLose(session, userId);
+				transaction.commit();
+			} catch (Exception e) {
+				transaction.rollback();
+				throw new ProjectJSTLException(e);
+			}
 		}
 	}
 
 	public void addWinGame(UserDTO user, int questId) {
-		Session session = myHibernate.getSession();
-		Transaction transaction = session.beginTransaction();
-		try (session) {
-			int userId = user.getId();
-			removeGameInProgressFromUserDTO(user, questId);
-			gameInProgressRepository.removeGameInProgress(session, userId, questId);
-			playedGamesRepository.addWin(session, userId);
-			transaction.commit();
-		} catch (Exception e) {
-			transaction.rollback();
-			throw new ProjectJSTLException(e);
+		try (Session session = myHibernate.getSession()) {
+			Transaction transaction = session.beginTransaction();
+			try {
+				int userId = user.getId();
+				removeGameInProgressFromUserDTO(user, questId);
+				gameInProgressRepository.removeGameInProgress(session, userId, questId);
+				playedGamesRepository.addWin(session, userId);
+				transaction.commit();
+			} catch (Exception e) {
+				transaction.rollback();
+				throw new ProjectJSTLException(e);
+			}
 		}
 	}
 
 	public void setGameInProgress(int userId, int questId, String stepId) {
-		Session session = myHibernate.getSession();
-		Transaction transaction = session.beginTransaction();
-		try (session) {
-			gameInProgressRepository.setGameInProgress(session, userId, questId, stepId);
-		} catch (Exception e) {
-			transaction.rollback();
-			throw new ProjectJSTLException(e);
+		try (Session session = myHibernate.getSession()) {
+			Transaction transaction = session.beginTransaction();
+			try {
+				gameInProgressRepository.setGameInProgress(session, userId, questId, stepId);
+				transaction.commit();
+			} catch (Exception e) {
+				transaction.rollback();
+				throw new ProjectJSTLException(e);
+			}
 		}
 	}
 
 	public Integer authenticate(String username, String password) {
-		Session session = myHibernate.getSession();
-		Transaction transaction = session.beginTransaction();
-		try (session) {
-			UserEntity user = userRepository.getByName(session, username);
-			if (user != null && user.getPassword().equals(password)) {
+		try (Session session = myHibernate.getSession()) {
+			Transaction transaction = session.beginTransaction();
+			try {
+				UserEntity user = userRepository.getByName(session, username);
+				if (user != null && user.getPassword().equals(password)) {
+					transaction.commit();
+					return user.getId();
+				}
 				transaction.commit();
-				return user.getId();
+				return null;
+			} catch (Exception e) {
+				transaction.rollback();
+				throw new ProjectJSTLException(e);
 			}
-			transaction.commit();
-			return null;
-		} catch (Exception e) {
-			transaction.rollback();
-			throw new ProjectJSTLException(e);
 		}
-
-
 	}
 
 	public boolean checkUserName(String username) {
-		Session session = myHibernate.getSession();
-		Transaction transaction = session.beginTransaction();
-		try (session) {
-			UserEntity user = userRepository.getByName(session, username);
-			transaction.commit();
-			return user != null && user.getName().equals(username);
-		} catch (Exception e) {
-			transaction.rollback();
-			throw new ProjectJSTLException(e);
+		try (Session session = myHibernate.getSession()) {
+			Transaction transaction = session.beginTransaction();
+			try {
+				UserEntity user = userRepository.getByName(session, username);
+				transaction.commit();
+				return user != null && user.getName().equals(username);
+			} catch (Exception e) {
+				transaction.rollback();
+				throw new ProjectJSTLException(e);
+			}
 		}
 	}
 
 	public List<UserDTO> getUsersStatistic() {
-		Session session = myHibernate.getSession();
-		Transaction transaction = session.beginTransaction();
-		try (session) {
-			List<UserDTO> userDTOList = new ArrayList<>();
-			List<UserEntity> userEntities = userRepository.getAllUser(session);
-			for (UserEntity userEntity : userEntities) {
-				int userId = userEntity.getId();
-				PlayedGamesEntity playedGamesEntity = playedGamesRepository.getPlayedGamesEntityById(session, userId);
-				List<GameInProgressEntity> gameInProgressEntity = gameInProgressRepository.getAllGameInProgressById(
-						session, userId);
-				userDTOList.add(getDTOFromEntities(userEntity, playedGamesEntity, gameInProgressEntity));
+		try (Session session = myHibernate.getSession()) {
+			Transaction transaction = session.beginTransaction();
+			try {
+				List<UserDTO> userDTOList = new ArrayList<>();
+				List<UserEntity> userEntities = userRepository.getAllUser(session);
+				for (UserEntity userEntity : userEntities) {
+					int userId = userEntity.getId();
+					PlayedGamesEntity playedGamesEntity = playedGamesRepository.getPlayedGamesEntityById(session,
+							userId);
+					List<GameInProgressEntity> gameInProgressEntity =
+							gameInProgressRepository.getAllGameInProgressById(
+							session, userId);
+					userDTOList.add(getDTOFromEntities(userEntity, playedGamesEntity, gameInProgressEntity));
+				}
+				transaction.commit();
+				return userDTOList;
+			} catch (Exception e) {
+				transaction.rollback();
+				throw new ProjectJSTLException(e);
 			}
-			transaction.commit();
-			return userDTOList;
-		} catch (Exception e) {
-			transaction.rollback();
-			throw new ProjectJSTLException(e);
 		}
 	}
 
 	public UserDTO getUserDTO(int userId) {
-		Session session = myHibernate.getSession();
-		Transaction transaction = session.beginTransaction();
-		try (session) {
-			UserEntity user = userRepository.getById(session, userId);
-			PlayedGamesEntity pge = playedGamesRepository.getPlayedGamesEntityById(session, userId);
-			List<GameInProgressEntity> gip = gameInProgressRepository.getAllGameInProgressById(session, userId);
-			transaction.commit();
-			return getDTOFromEntities(user, pge, gip);
-		} catch (Exception e) {
-			transaction.rollback();
-			throw new ProjectJSTLException(e);
+		try (Session session = myHibernate.getSession()) {
+			Transaction transaction = session.beginTransaction();
+			try {
+				UserEntity user = userRepository.getById(session, userId);
+				PlayedGamesEntity pge = playedGamesRepository.getPlayedGamesEntityById(session, userId);
+				List<GameInProgressEntity> gip = gameInProgressRepository.getAllGameInProgressById(session, userId);
+				transaction.commit();
+				return getDTOFromEntities(user, pge, gip);
+			} catch (Exception e) {
+				transaction.rollback();
+				throw new ProjectJSTLException(e);
+			}
 		}
 	}
 
 	public void deleteUser(int userId) {
-		Session session = myHibernate.getSession();
-		Transaction transaction = session.beginTransaction();
-		try (session) {
-			userRepository.deleteUser(session, userId);
-			transaction.commit();
-		} catch (Exception e) {
-			transaction.rollback();
-			throw new ProjectJSTLException(e);
+		try (Session session = myHibernate.getSession()) {
+			Transaction transaction = session.beginTransaction();
+			try {
+				userRepository.deleteUser(session, userId);
+				transaction.commit();
+			} catch (Exception e) {
+				transaction.rollback();
+				throw new ProjectJSTLException(e);
+			}
 		}
 	}
 
 	public boolean updateUser(int id, String username) {
-		Session session = myHibernate.getSession();
-		Transaction transaction = session.beginTransaction();
-		try (session) {
-			int res = userRepository.updateUser(session, id, username);
-			transaction.commit();
-			return res == 1;
-		} catch (Exception e) {
-			transaction.rollback();
-			throw new ProjectJSTLException(e);
+		try (Session session = myHibernate.getSession()) {
+			Transaction transaction = session.beginTransaction();
+			try {
+				int res = userRepository.updateUser(session, id, username);
+				transaction.commit();
+				return res == 1;
+			} catch (Exception e) {
+				transaction.rollback();
+				throw new ProjectJSTLException(e);
+			}
 		}
-
 	}
 
 	public List<UserDTO> getAllUsersDTO() {
-		Session session = myHibernate.getSession();
-		Transaction transaction = session.beginTransaction();
-		try (session) {
-			List<UserEntity> userEntityList = userRepository.getAllEntities(session);
-			List<UserDTO> userDTOList = new ArrayList<>();
-			for (UserEntity userEntity : userEntityList) {
-				userDTOList.add(getDTOFromEntity(userEntity));
+		try (Session session = myHibernate.getSession()) {
+			Transaction transaction = session.beginTransaction();
+			try {
+				List<UserEntity> userEntityList = userRepository.getAllEntities(session);
+				List<UserDTO> userDTOList = new ArrayList<>();
+				for (UserEntity userEntity : userEntityList) {
+					userDTOList.add(getDTOFromEntity(userEntity));
+				}
+				transaction.commit();
+				return userDTOList;
+			} catch (Exception e) {
+				transaction.rollback();
+				throw new ProjectJSTLException(e);
 			}
-			transaction.commit();
-			return userDTOList;
-		} catch (Exception e) {
-			transaction.rollback();
-			throw new ProjectJSTLException(e);
 		}
 	}
 

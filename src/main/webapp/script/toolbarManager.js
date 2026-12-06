@@ -36,44 +36,12 @@ App.toolbarManager = class {
         });
 
         this.toolbar.addItem('Save', null, () => {
-
             const questId = this.getQuestId();
             const questName = this.getQuestName();
             const questXml = this.getXML();
             const questJson = this.getJson();
-            this.sendToServer(questName, questXml, questJson);
+            App.sendQuestToServer(questId,questName, questXml, questJson);
         });
-    }
-
-    async sendToServer(questName, questXml, questJson) {
-        const params = new URLSearchParams();
-        params.append('questName', questName);
-        params.append('questXml', questXml);
-        params.append('questJson', questJson);
-
-        if (this.getQuestId()) {
-            params.append('questId', this.getQuestId());
-        }
-
-        try {
-            const response = await fetch(`/save-quest`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
-                },
-                body: params
-            });
-
-            if (response.ok) {
-                console.log('Quest saved');
-                window.location.href = response.url;
-            } else {
-                console.error('Error quest save:', response.statusText);
-            }
-        } catch (error) {
-            console.error('Network error:', error);
-        }
-
     }
 
     getXML() {

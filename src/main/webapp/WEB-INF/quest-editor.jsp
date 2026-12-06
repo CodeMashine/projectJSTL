@@ -81,6 +81,7 @@
 <script src="${pageContext.request.contextPath}/mxgraph/mxClient.min.js"></script>
 <script> window.App = {}; </script>
 
+<script src="${pageContext.request.contextPath}/script/sendQuestToServer.js"></script>
 <script src="${pageContext.request.contextPath}/script/questLoader.js"></script>
 <script src="${pageContext.request.contextPath}/script/observer.js"></script>
 <script src="${pageContext.request.contextPath}/script/cellData.js"></script>

@@ -7,6 +7,7 @@ import com.javarush.mashin.projectjstl.service.GameService;
 import com.javarush.mashin.projectjstl.service.QuestService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
+import java.util.Objects;
 
 public class QuestPage implements Command {
 	private QuestService questService;
@@ -20,15 +21,20 @@ public class QuestPage implements Command {
 	@Override
 	public String doGet(HttpServletRequest req) {
 		HttpSession session = req.getSession();
-		UserDTO user = (UserDTO) session.getAttribute("user");
-
 		Integer questId = getOrDefaultQuestId(req);
 		Integer currentQuestId = (Integer) session.getAttribute("currentQuestId");
-		if (questId != currentQuestId) {
 
+		if (!Objects.equals(questId, currentQuestId)) {
+			startNewQuest(questId,req,session);
+		}else{
+			doNextStep(questId,req,session);
 		}
+		return getView();
+	}
 
-		String nextStep = getOrDefaultQuestStep(req);
+	private void doNextStep(Integer questId, HttpServletRequest req, HttpSession session) {
+		UserDTO user = (UserDTO) session.getAttribute("user");
+		String nextStep = getOrDefaultQuestStep(questId, req);
 		String previousStep = (String) session.getAttribute("previousStep");
 
 		QuestDTO quest = questService.getQuest(questId);
@@ -38,33 +44,45 @@ public class QuestPage implements Command {
 			gameService.step(quest, currentQuestion, user);
 			session.setAttribute("previousStep", nextStep);
 		}
-
-		req.setAttribute("questId", questId);
-		req.setAttribute("questName", quest.getQuestName());
-		req.setAttribute("currentQuestion", currentQuestion);
-
-		return getView();
+		saveDataToReq(req, questId,quest.getQuestName(),currentQuestion);
 	}
 
-	private String getOrDefaultQuestStep(HttpServletRequest req) {
+	private void startNewQuest(Integer questId,HttpServletRequest req,HttpSession session) {
+		session.setAttribute("currentQuestId", questId);
+		session.removeAttribute("previousStep");
+		QuestDTO quest = questService.getQuest(questId);
+		String currentQuestionId = getOrDefaultQuestStep(questId,req);
+		QuestionDTO currentQuestion = quest.getQuestion(currentQuestionId);
+		saveDataToReq(req, questId,quest.getQuestName(),currentQuestion);
+	}
+
+	private void saveDataToReq(HttpServletRequest req, Integer questId, String questName, QuestionDTO currentQuestion) {
+		req.setAttribute("questId", questId);
+		req.setAttribute("questName", questName);
+		req.setAttribute("currentQuestion", currentQuestion);
+	}
+
+	private String getOrDefaultQuestStep(Integer questId, HttpServletRequest req) {
 		String currentStep = req.getParameter("nextStep");
 		if (currentStep == null) {
-			currentStep = "2";
+			return getFirstStep(questId);
 		}
 		return currentStep;
+	}
+
+	private String getFirstStep(Integer questId) {
+		return questService.getQuestFirstStep(questId);
 	}
 
 	private Integer getOrDefaultQuestId(HttpServletRequest req) {
 		String rawQuestId = req.getParameter("questId");
 		if (rawQuestId == null || rawQuestId.isEmpty()) {
-			return 1;
+			return questService.getFirstId();
 		}
 		try {
-			Integer questName = Integer.valueOf(rawQuestId);
-			return questName;
+			return Integer.valueOf(rawQuestId);
 		} catch (NumberFormatException e) {
-			return 1;
+			return questService.getFirstId();
 		}
-
 	}
 }

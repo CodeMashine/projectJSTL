@@ -3,6 +3,8 @@ package com.javarush.mashin.projectjstl.repository;
 import com.javarush.mashin.projectjstl.entity.QuestEntity;
 import com.javarush.mashin.projectjstl.entity.UserEntity;
 import org.hibernate.Session;
+import org.hibernate.query.Query;
+
 import java.util.List;
 
 public class QuestRepositoryHibernate {
@@ -36,6 +38,12 @@ public class QuestRepositoryHibernate {
 	public void deleteQuest(Session session, int questId) {
 		QuestEntity questEntity = session.find(QuestEntity.class, questId);
 		session.remove(questEntity);
+	}
+
+	public Integer getFirstId(Session session) {
+		Query<QuestEntity> query = session.createQuery("from QuestEntity order by id limit 1 ", QuestEntity.class);
+		QuestEntity questEntity = query.getSingleResult();
+		return questEntity.getId();
 	}
 }
 

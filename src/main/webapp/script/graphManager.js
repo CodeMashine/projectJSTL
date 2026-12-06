@@ -9,9 +9,6 @@ App.graphManager = class {
             }
             return mxGraph.prototype.convertValueToString.apply(this, arguments);
         };
-
-
-
         this.editFormManager = editFormManager;
     }
 
@@ -46,19 +43,16 @@ App.graphManager = class {
         cellData.encode = function (enc, obj) {
             const doc = mxUtils.createXmlDocument();
             const node = doc.createElement(this.name);
-
             node.setAttribute('stepName', obj.stepName ?? '');
             node.setAttribute('questionText', obj.questionText ?? '');
             node.setAttribute('isWin', obj.isWin ? '1' : '0');
             node.setAttribute('isLose', obj.isLose ? '1' : '0');
             node.setAttribute('isPassable', obj.isPassable ? '1' : '0');
-
             return node;
         };
 
         cellData.decode = function (dec, node, into) {
             const obj = new App.cellData();
-            console.log(obj);
             obj.stepName = node.getAttribute('stepName');
             obj.questionText = node.getAttribute('questionText');
             obj.isWin = node.getAttribute('isWin') === '1';
@@ -66,9 +60,7 @@ App.graphManager = class {
             obj.isPassable = node.getAttribute('isPassable') === '1';
             return obj;
         };
-
         mxCodecRegistry.register(cellData);
-        console.log(mxCodecRegistry.getCodec("cellData"));
     }
 
     loadXML(XML) {
@@ -119,18 +111,6 @@ App.graphManager = class {
             }
         });
     }
-
-    clickListener() {
-        this.graph.addListener(mxEvent.CLICK, (sender, evt) => {
-            const cell = evt.getProperty('cell');
-
-            if (cell && this.graph.getModel().isVertex(cell)) {
-                console.log("клик по блоку:", cell.value);
-                this.editFormManager.clearForm();
-            }
-        });
-    }
-
     updateCellView(cell) {
         this.graph.getModel().beginUpdate();
         try {

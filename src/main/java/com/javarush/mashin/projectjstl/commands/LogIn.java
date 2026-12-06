@@ -16,7 +16,7 @@ public class LogIn implements Command {
 	@Override
 	public String doPost(HttpServletRequest req) {
 		HttpSession session = req.getSession();
-		int userId = (Integer) session.getAttribute("loginId");
+		Integer userId = (Integer) session.getAttribute("loginId");
 		UserDTO userDTO = userService.getUserDTO(userId);
 		session.setAttribute("user", userDTO);
 		return "redirect:" + Urls.HOME;

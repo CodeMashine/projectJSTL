@@ -27,87 +27,113 @@ public class QuestService {
 	}
 
 	public QuestDTO getQuest(int id) {
-		Session session = myHibernate.getSession();
-		Transaction transaction = session.beginTransaction();
-		try (session) {
-			QuestEntity rawQuest = questRepository.getById(session, id);
-			String questName = rawQuest.getName();
-			int questId = rawQuest.getId();
-			String authorName = rawQuest.getAuthor().getName();
-			String questJson = rawQuest.getRawQuestJson();
-			Map<String, QuestionDTO> questMap = questJsonParser.parse(questJson);
-			transaction.commit();
-			return new QuestDTO(questId, authorName, questName, questMap);
-		} catch (Exception e) {
-			transaction.rollback();
-			throw new ProjectJSTLException(e);
+		try (Session session = myHibernate.getSession()) {
+			Transaction transaction = session.beginTransaction();
+			try {
+				QuestEntity rawQuest = questRepository.getById(session, id);
+				String questName = rawQuest.getName();
+				int questId = rawQuest.getId();
+				String authorName = rawQuest.getAuthor().getName();
+				String questJson = rawQuest.getRawQuestJson();
+				Map<String, QuestionDTO> questMap = questJsonParser.parse(questJson);
+				QuestDTO questDTO = new QuestDTO(questId, authorName, questName, questMap);
+				transaction.commit();
+				return questDTO;
+			} catch (Exception e) {
+				transaction.rollback();
+				throw new ProjectJSTLException(e);
+			}
 		}
 	}
 
 	public QuestEntity getQuestEntity(int id) {
-		Session session = myHibernate.getSession();
-		Transaction transaction = session.beginTransaction();
-		try (session) {
-			QuestEntity rawQuest = questRepository.getById(session, id);
-			transaction.commit();
-			return rawQuest;
-		} catch (Exception e) {
-			transaction.rollback();
-			throw new ProjectJSTLException(e);
+		try (Session session = myHibernate.getSession()) {
+			Transaction transaction = session.beginTransaction();
+			try {
+				QuestEntity rawQuest = questRepository.getById(session, id);
+				transaction.commit();
+				return rawQuest;
+			} catch (Exception e) {
+				transaction.rollback();
+				throw new ProjectJSTLException(e);
+			}
 		}
 	}
 
 	public Map<Integer, String[]> getAllQuests() {
-		Session session = myHibernate.getSession();
-		Transaction transaction = session.beginTransaction();
-		try (session) {
-			List<QuestEntity> rawQuestList = questRepository.getAll(session);
-			Map<Integer, String[]> questMap = new HashMap<>();
-			for (QuestEntity rawQuest : rawQuestList) {
-				String[] names = {rawQuest.getName(), rawQuest.getAuthor().getName()};
-				questMap.put(rawQuest.getId(), names);
+		try (Session session = myHibernate.getSession()) {
+			Transaction transaction = session.beginTransaction();
+			try {
+				List<QuestEntity> rawQuestList = questRepository.getAll(session);
+				Map<Integer, String[]> questMap = new HashMap<>();
+				for (QuestEntity rawQuest : rawQuestList) {
+					String[] names = {rawQuest.getName(), rawQuest.getAuthor().getName()};
+					questMap.put(rawQuest.getId(), names);
+				}
+				transaction.commit();
+				return questMap;
+			} catch (Exception e) {
+				transaction.rollback();
+				throw new ProjectJSTLException(e);
 			}
-			transaction.commit();
-			return questMap;
-		} catch (Exception e) {
-			transaction.rollback();
-			throw new ProjectJSTLException(e);
 		}
 	}
 
 	public void saveQuest(String questName, Integer authorId, String questXml, String Json) {
-		Session session = myHibernate.getSession();
-		Transaction transaction = session.beginTransaction();
-		try (session) {
-			questRepository.saveQuest(session, questName, authorId, questXml, Json);
-			transaction.commit();
-		} catch (Exception e) {
-			transaction.rollback();
-			throw new ProjectJSTLException(e);
+		try (Session session = myHibernate.getSession()) {
+			Transaction transaction = session.beginTransaction();
+			try {
+				questRepository.saveQuest(session, questName, authorId, questXml, Json);
+				transaction.commit();
+			} catch (Exception e) {
+				transaction.rollback();
+				throw new ProjectJSTLException(e);
+			}
 		}
 	}
 
 	public void updateQuest(int questId, String questName, String questXml, String Json) {
-		Session session = myHibernate.getSession();
-		Transaction transaction = session.beginTransaction();
-		try (session) {
-			questRepository.updateQuest(session, questId, questName, questXml, Json);
-			transaction.commit();
-		} catch (Exception e) {
-			transaction.rollback();
-			throw new ProjectJSTLException(e);
+		try (Session session = myHibernate.getSession()) {
+			Transaction transaction = session.beginTransaction();
+			try {
+				questRepository.updateQuest(session, questId, questName, questXml, Json);
+				transaction.commit();
+			} catch (Exception e) {
+				transaction.rollback();
+				throw new ProjectJSTLException(e);
+			}
 		}
 	}
 
 	public void deleteQuest(Integer id) {
-		Session session = myHibernate.getSession();
-		Transaction transaction = session.beginTransaction();
-		try (session) {
-			questRepository.deleteQuest(session, id);
-			transaction.commit();
-		} catch (Exception e) {
-			transaction.rollback();
-			throw new ProjectJSTLException(e);
+		try (Session session = myHibernate.getSession()) {
+			Transaction transaction = session.beginTransaction();
+			try {
+				questRepository.deleteQuest(session, id);
+				transaction.commit();
+			} catch (Exception e) {
+				transaction.rollback();
+				throw new ProjectJSTLException(e);
+			}
 		}
+	}
+
+	public Integer getFirstId() {
+		try (Session session = myHibernate.getSession()) {
+			Transaction transaction = session.beginTransaction();
+			try {
+				Integer firstQuestId = questRepository.getFirstId(session);
+				transaction.commit();
+				return firstQuestId;
+			} catch (Exception e) {
+				transaction.rollback();
+				throw new ProjectJSTLException(e);
+			}
+		}
+	}
+
+	public String getQuestFirstStep(Integer questId) {
+		QuestDTO questDTO = getQuest(questId);
+		return questDTO.getFirstQuestionId();
 	}
 }

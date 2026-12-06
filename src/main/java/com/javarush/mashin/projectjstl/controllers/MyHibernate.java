@@ -15,9 +15,7 @@ public class MyHibernate {
 		Session session = sessionFactory.openSession();
 		return session;
 	}
-
 	public void close() {
 		sessionFactory.close();
 	}
-
 }

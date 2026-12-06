@@ -17,7 +17,7 @@ public interface Command {
 	default String getView() {
 		String simpleName = this.getClass().getSimpleName();
 		simpleName = convertCamelCaseToKebabStyle(simpleName);
-		return simpleName;
+		return "/" + simpleName;
 	}
 
 	default String convertCamelCaseToKebabStyle(String string) {

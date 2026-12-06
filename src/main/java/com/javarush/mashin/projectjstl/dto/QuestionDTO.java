@@ -1,35 +1,30 @@
 package com.javarush.mashin.projectjstl.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+
+
 public class QuestionDTO {
-	private String id ;
+	private String id;
 	private String stepName;
 	private String questionText;
 	private ChoiceDTO[] choices;
 	private boolean isLose;
 	private boolean isWin;
 
-	public ChoiceDTO[] getChoices() {
-		return choices;
-	}
-
-	public void setChoices(ChoiceDTO[] choices) {
-		this.choices = choices;
-	}
-
-	public String getQuestionText() {
-		return questionText;
-	}
-
-	public void setQuestionText(String questionText) {
-		this.questionText = questionText;
-	}
-
 	public boolean isLose() {
 		return isLose;
 	}
 
-	public void setIsLose(boolean isTerminal) {
-		this.isLose = isTerminal;
+	public void setIsLose(boolean isLose) {
+		this.isLose = isLose;
 	}
 
 	public boolean isWin() {
@@ -40,19 +35,4 @@ public class QuestionDTO {
 		this.isWin = isWin;
 	}
 
-	public String getId() {
-		return id;
-	}
-
-	public String getStepName() {
-		return stepName;
-	}
-
-	public void setStepName(String stepName) {
-		this.stepName = stepName;
-	}
-
-	public void setId(String id) {
-		this.id = id;
-	}
 }

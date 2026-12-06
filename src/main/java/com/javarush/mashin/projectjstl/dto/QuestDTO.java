@@ -27,8 +27,12 @@ public class QuestDTO {
 		QuestionDTO question = quest.get(stepId);
 		return question;
 	}
-	private String getFirstQuestionId() {
+
+	public String getFirstQuestionId() {
 		return quest.keySet().iterator().next();
 	}
 
+	public QuestionDTO getFirstQuestion() {
+		return getQuestion(getFirstQuestionId());
+	}
 }
