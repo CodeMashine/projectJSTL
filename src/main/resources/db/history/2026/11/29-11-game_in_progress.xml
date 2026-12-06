@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+
+    <changeSet id="29-11-add-game_in_progress-table" author="mashin">
+        <createTable tableName="game_in_progress">
+            <column name="id" type="INT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="gip_pkey"/>
+            </column>
+            <column name="user_id" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="quest_id" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="step_id" type="VARCHAR(16)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    
+    <changeSet id="29-11-user-quest-key" author="mashin">
+        <addUniqueConstraint tableName="game_in_progress"
+                             columnNames="user_id, quest_id"
+                             constraintName="uq_game_in_progress_user_quest"/>
+    </changeSet>
+    
+
+    <changeSet id="29-11-users-gip" author="mashin">
+        <addForeignKeyConstraint baseColumnNames="user_id"
+                                 baseTableName="game_in_progress"
+                                 constraintName="fk_users_gip"
+                                 onDelete="CASCADE"
+                                 onUpdate="CASCADE"
+                                 referencedColumnNames="id"
+                                 referencedTableName="users"/>
+    </changeSet>
+    <changeSet id="29-11-quests-gip" author="mashin">
+        <addForeignKeyConstraint baseColumnNames="quest_id"
+                                 baseTableName="game_in_progress"
+                                 constraintName="fk_quests_gip"
+                                 onDelete="CASCADE"
+                                 onUpdate="CASCADE"
+                                 referencedColumnNames="id"
+                                 referencedTableName="quests"/>
+    </changeSet>
+</databaseChangeLog>

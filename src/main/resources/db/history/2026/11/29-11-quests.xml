@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+
+    <changeSet id="29-11-quests-table" author="mashin">
+        <createTable tableName="quests">
+            <column name="id" type="INT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="quests_pkey"/>
+            </column>
+            <column name="author_id" type="INT">
+                <constraints nullable="true"/>
+            </column>
+            <column name="quest_name" type="VARCHAR(128)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="quest_xml" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="quest_json" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="29-11-author-quest" author="mashin">
+        <addForeignKeyConstraint baseColumnNames="author_id"
+                                 baseTableName="quests"
+                                 constraintName="fk_users_quests"
+                                 onDelete="SET NULL"
+                                 onUpdate="CASCADE"
+                                 referencedColumnNames="id"
+                                 referencedTableName="users"/>
+    </changeSet>
+
+
+    <changeSet id="06-12-add-quest" author="mashin">
+        <insert tableName="users">
+            <column name="author_id">1</column>
+            <column name="quest_name">нло квест</column>
+            <column name="quest_xml">
+                <![CDATA[ <mxGraphModel>
+                    <root>
+                        <mxCell id="0"/>
+                        <mxCell id="1" parent="0"/>
+                        <mxCell id="2" parent="1" vertex="1">
+                            <cellData stepName="Ты потерял память."
+                                      questionText="Ты потерял память.&#xa;Принять вызов НЛО?" isWin="0" isLose="0"
+                                      isPassable="1" as="value"/>
+                            <mxGeometry x="20" y="20" width="80" height="30" as="geometry"/>
+                        </mxCell>
+                        <mxCell id="3" parent="1" vertex="1">
+                            <cellData stepName="Принять вызов" questionText="Ты принимаешь вызов, подняться на мостик?"
+                                      isWin="0" isLose="0" isPassable="1" as="value"/>
+                            <mxGeometry x="180" y="20" width="80" height="30" as="geometry"/>
+                        </mxCell>
+                        <mxCell id="4" value="" parent="1" source="2" target="3" edge="1">
+                            <mxGeometry relative="1" as="geometry"/>
+                        </mxCell>
+                        <mxCell id="5" parent="1" vertex="1">
+                            <cellData stepName="Подняться на мостик"
+                                      questionText="На мостике начинается допрос. &#xa;Кто ты?" isWin="0" isLose="0"
+                                      isPassable="1" as="value"/>
+                            <mxGeometry x="300" y="20" width="80" height="30" as="geometry"/>
+                        </mxCell>
+                        <mxCell id="6" value="" parent="1" source="3" target="5" edge="1">
+                            <mxGeometry relative="1" as="geometry"/>
+                        </mxCell>
+                        <mxCell id="7" parent="1" vertex="1">
+                            <cellData stepName="Рассказать правду" questionText="Ты рассказываешь всю правду" isWin="0"
+                                      isLose="0" isPassable="1" as="value"/>
+                            <mxGeometry x="440" y="20" width="80" height="30" as="geometry"/>
+                        </mxCell>
+                        <mxCell id="8" value="" parent="1" source="5" target="7" edge="1">
+                            <mxGeometry relative="1" as="geometry"/>
+                        </mxCell>
+                        <mxCell id="9" parent="1" vertex="1">
+                            <cellData stepName="Тебя слушают"
+                                      questionText="В награду даруют тебе супер способность -- умение писать код на джава"
+                                      isWin="1" isLose="0" isPassable="0" as="value"/>
+                            <mxGeometry x="590" y="20" width="80" height="30" as="geometry"/>
+                        </mxCell>
+                        <mxCell id="10" value="" parent="1" source="7" target="9" edge="1">
+                            <mxGeometry relative="1" as="geometry"/>
+                        </mxCell>
+                        <mxCell id="11" vertex="1" parent="1">
+                            <cellData stepName="Отклонить сигнал"
+                                      questionText="На помощь к тебе никто не пришел , погиб в космосе" isWin="0"
+                                      isLose="1" isPassable="0" as="value"/>
+                            <mxGeometry x="180" y="100" width="80" height="30" as="geometry"/>
+                        </mxCell>
+                        <mxCell id="12" value="" edge="1" parent="1" source="2" target="11">
+                            <mxGeometry relative="1" as="geometry"/>
+                        </mxCell>
+                        <mxCell id="13" vertex="1" parent="1">
+                            <cellData stepName="Отказаться подниматься"
+                                      questionText="ты долго смотрел на последний в своей жизни космический корабль удаляющиися в синеве "
+                                      isWin="0" isLose="1" isPassable="0" as="value"/>
+                            <mxGeometry x="320" y="100" width="80" height="30" as="geometry"/>
+                        </mxCell>
+                        <mxCell id="14" value="" edge="1" parent="1" source="3" target="13">
+                            <mxGeometry relative="1" as="geometry"/>
+                        </mxCell>
+                        <mxCell id="15" vertex="1" parent="1">
+                            <cellData stepName="Солгать"
+                                      questionText="Ты представился космическим генералом и предложим им сдаться и переити под твое командование"
+                                      isWin="0" isLose="0" isPassable="1" as="value"/>
+                            <mxGeometry x="460" y="100" width="80" height="30" as="geometry"/>
+                        </mxCell>
+                        <mxCell id="16" value="" edge="1" parent="1" source="5" target="15">
+                            <mxGeometry relative="1" as="geometry"/>
+                        </mxCell>
+                        <mxCell id="17" vertex="1" parent="1">
+                            <cellData stepName="Тебя слушают"
+                                      questionText="Они телепаты и луч транклюкатора последнее что ты видел в жизни"
+                                      isWin="0" isLose="1" isPassable="0" as="value"/>
+                            <mxGeometry x="590" y="100" width="80" height="30" as="geometry"/>
+                        </mxCell>
+                        <mxCell id="18" value="" edge="1" parent="1" source="15" target="17">
+                            <mxGeometry relative="1" as="geometry"/>
+                        </mxCell>
+                    </root>
+                </mxGraphModel>]]>
+            </column>
+            <column name="quest_json">
+                {
+                "2": {
+                "id": "2",
+                "stepName": "Ты потерял память.",
+                "questionText": "Ты потерял память.\nПринять вызов НЛО?",
+                "isWin": false,
+                "isLose": false,
+                "choices": [
+                {
+                "id": "3",
+                "name": "Принять вызов"
+                },
+                {
+                "id": "11",
+                "name": "Отклонить сигнал"
+                }
+                ]
+                },
+                "3": {
+                "id": "3",
+                "stepName": "Принять вызов",
+                "questionText": "Ты принимаешь вызов, подняться на мостик?",
+                "isWin": false,
+                "isLose": false,
+                "choices": [
+                {
+                "id": "5",
+                "name": "Подняться на мостик"
+                },
+                {
+                "id": "13",
+                "name": "Отказаться подниматься"
+                }
+                ]
+                },
+                "5": {
+                "id": "5",
+                "stepName": "Подняться на мостик",
+                "questionText": "На мостике начинается допрос. \nКто ты?",
+                "isWin": false,
+                "isLose": false,
+                "choices": [
+                {
+                "id": "7",
+                "name": "Рассказать правду"
+                },
+                {
+                "id": "15",
+                "name": "Солгать"
+                }
+                ]
+                },
+                "7": {
+                "id": "7",
+                "stepName": "Рассказать правду",
+                "questionText": "Ты рассказываешь всю правду",
+                "isWin": false,
+                "isLose": false,
+                "choices": [
+                {
+                "id": "9",
+                "name": "Тебя слушают"
+                }
+                ]
+                },
+                "9": {
+                "id": "9",
+                "stepName": "Тебя слушают",
+                "questionText": "В награду даруют тебе супер способность -- умение писать код на джава",
+                "isWin": true,
+                "isLose": false,
+                "choices": []
+                },
+                "11": {
+                "id": "11",
+                "stepName": "Отклонить сигнал",
+                "questionText": "На помощь к тебе никто не пришел , погиб в космосе",
+                "isWin": false,
+                "isLose": true,
+                "choices": []
+                },
+                "13": {
+                "id": "13",
+                "stepName": "Отказаться подниматься",
+                "questionText": "ты долго смотрел на последний в своей жизни космический корабль удаляющиися в синеве ",
+                "isWin": false,
+                "isLose": true,
+                "choices": []
+                },
+                "15": {
+                "id": "15",
+                "stepName": "Солгать",
+                "questionText": "Ты представился космическим генералом и предложим им сдаться и переити под твое
+                командование",
+                "isWin": false,
+                "isLose": false,
+                "choices": [
+                {
+                "id": "17",
+                "name": "Тебя слушают"
+                }
+                ]
+                },
+                "17": {
+                "id": "17",
+                "stepName": "Тебя слушают",
+                "questionText": "Они телепаты и луч транклюкатора последнее что ты видел в жизни",
+                "isWin": false,
+                "isLose": true,
+                "choices": []
+                }
+                }
+            </column>
+        </insert>
+    </changeSet>
+</databaseChangeLog>
