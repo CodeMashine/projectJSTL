@@ -22,7 +22,7 @@ public class QuestRepositoryHibernate {
 	public void saveQuest(Session session, String questName, Integer authorId, String questXML, String questJson) {
 		QuestEntity questEntity = new QuestEntity();
 		questEntity.setName(questName);
-		questEntity.setAuthor(session.find(UserEntity.class, authorId));
+		questEntity.setAuthor(session.getReference (UserEntity.class, authorId));
 		questEntity.setRawQuestJson(questJson);
 		questEntity.setRawQuestXml(questXML);
 		session.persist(questEntity);

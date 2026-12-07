@@ -32,4 +32,5 @@ public class GameInProgressEntity {
 
 	@Column(name="step_id")
 	private String stepId;
+	
 }

@@ -46,8 +46,4 @@ public class UserRepositoryHibernate {
 		Query<UserEntity> query = session.createQuery("select u from UserEntity u", UserEntity.class);
 		return query.list();
 	}
-
-	public List<UserEntity> getAllEntities(Session session) {
-		return session.createQuery("from UserEntity", UserEntity.class).list();
-	}
 }

@@ -1,6 +1,6 @@
 package com.javarush.mashin.projectjstl.service;
 
-import com.javarush.mashin.projectjstl.controllers.MyHibernate;
+import com.javarush.mashin.projectjstl.config.MyHibernate;
 import com.javarush.mashin.projectjstl.dto.QuestDTO;
 import com.javarush.mashin.projectjstl.entity.QuestEntity;
 import com.javarush.mashin.projectjstl.dto.QuestionDTO;

@@ -1,6 +1,6 @@
 package com.javarush.mashin.projectjstl.repository;
 
-import com.javarush.mashin.projectjstl.controllers.MyHibernate;
+import com.javarush.mashin.projectjstl.config.MyHibernate;
 import com.javarush.mashin.projectjstl.entity.PlayedGamesEntity;
 import org.hibernate.Session;
 import org.hibernate.query.Query;

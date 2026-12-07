@@ -1,6 +1,6 @@
 package com.javarush.mashin.projectjstl.service;
 
-import com.javarush.mashin.projectjstl.controllers.MyHibernate;
+import com.javarush.mashin.projectjstl.config.MyHibernate;
 import com.javarush.mashin.projectjstl.entity.GameInProgressEntity;
 import com.javarush.mashin.projectjstl.entity.PlayedGamesEntity;
 import com.javarush.mashin.projectjstl.entity.ROLE;
@@ -177,13 +177,13 @@ public class UserService {
 		}
 	}
 
-	public boolean updateUser(int id, String username) {
+	public Integer updateUser(int id, String username) {
 		try (Session session = myHibernate.getSession()) {
 			Transaction transaction = session.beginTransaction();
 			try {
 				int res = userRepository.updateUser(session, id, username);
 				transaction.commit();
-				return res == 1;
+				return res;
 			} catch (Exception e) {
 				transaction.rollback();
 				throw new ProjectJSTLException(e);
@@ -195,7 +195,7 @@ public class UserService {
 		try (Session session = myHibernate.getSession()) {
 			Transaction transaction = session.beginTransaction();
 			try {
-				List<UserEntity> userEntityList = userRepository.getAllEntities(session);
+				List<UserEntity> userEntityList = userRepository.getAllUser(session);
 				List<UserDTO> userDTOList = new ArrayList<>();
 				for (UserEntity userEntity : userEntityList) {
 					userDTOList.add(getDTOFromEntity(userEntity));

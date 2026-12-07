@@ -29,7 +29,11 @@ public class UserDTO {
 		this.role = role;
 	}
 
-	public int getGameInProgressCount(){
+	public int getGamePlayed() {
+		return gameLoss + gameWin;
+	}
+
+	public int getGameInProgressCount() {
 		return gamesInProgress.size();
 	}
 }

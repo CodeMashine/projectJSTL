@@ -3,6 +3,7 @@ package com.javarush.mashin.projectjstl.controllers;
 import com.javarush.mashin.projectjstl.config.BeanFactory;
 import com.javarush.mashin.projectjstl.commands.Command;
 import com.javarush.mashin.projectjstl.config.Config;
+import com.javarush.mashin.projectjstl.config.MyHibernate;
 import com.javarush.mashin.projectjstl.service.UserService;
 import com.javarush.mashin.projectjstl.util.Urls;
 import jakarta.servlet.ServletException;
