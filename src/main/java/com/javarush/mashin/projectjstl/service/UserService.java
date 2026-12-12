@@ -191,6 +191,8 @@ public class UserService {
 		}
 	}
 
+
+	// N+1 example
 	public List<UserDTO> getAllUsersDTO() {
 		try (Session session = myHibernate.getSession()) {
 			Transaction transaction = session.beginTransaction();

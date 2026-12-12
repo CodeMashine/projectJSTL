@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ArtifactsWorkspaceSettings">
+    <artifacts-to-build>
+      <artifact name="projectJSTL:war exploded" />
+    </artifacts-to-build>
+  </component>
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="c73721ae-0b08-4b42-b525-dedb69f1b5ea" name="Changes" comment="ref: little refactor">
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/service/UserService.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="CSS File" />
+        <option value="Enum" />
+        <option value="JUnit5 Test Class" />
+        <option value="Interface" />
+        <option value="Jsp File" />
+        <option value="Class" />
+        <option value="JavaScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RESET_MODE" value="HARD" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;CodeMashine&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/CodeMashine/projectJSTL.git&quot;,
+    &quot;accountId&quot;: &quot;d39df9e9-ac40-44a2-9d75-588cc7cf3309&quot;
+  }
+}</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/service/UserService.java" root0="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="KubernetesApiPersistence">{}</component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
+  <component name="LogFilters">
+    <option name="FILTER_ERRORS" value="false" />
+    <option name="FILTER_WARNINGS" value="false" />
+    <option name="FILTER_INFO" value="true" />
+    <option name="FILTER_DEBUG" value="true" />
+    <option name="CUSTOM_FILTER" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1
+}</component>
+  <component name="ProjectId" id="3J9HiCCaR57cT36jlGtQmfyWMNL" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.LiquiBaseStarter.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.HttpResolverTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.JsonQuestParserTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.JsonQuestParserTest.questHaveLose.executor&quot;: &quot;Debug&quot;,
+    &quot;JUnit.JsonQuestParserTest.questHaveStart.executor&quot;: &quot;Debug&quot;,
+    &quot;JUnit.JsonQuestParserTest.questHaveWin.executor&quot;: &quot;Debug&quot;,
+    &quot;JUnit.JsonQuestParserTest.questIsParsedCorrectly.executor&quot;: &quot;Debug&quot;,
+    &quot;JUnit.PlayerDTOTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.java in projectJSTL.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.projectjstl in projectJSTL.executor&quot;: &quot;Coverage&quot;,
+    &quot;Maven.projectJSTL [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.projectJSTL [compile].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.projectJSTL [install].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.projectJSTL [package].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.projectJSTL [test].executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;Tomcat Server.Tomcat 10.1.36.executor&quot;: &quot;Run&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;hibernate&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;E:/java/projectJSTL/projectJSTL/src/main/webapp/mxgraph/mxClient.min.js&quot;,
+    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.35747126&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.sourceCode.General&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  },
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;postgresql&quot;
+    ],
+    &quot;com.intellij.ide.scratch.LRUPopupBuilder$1/SQL Dialect&quot;: [
+      &quot;PostgreSQL&quot;
+    ]
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="E:\java\projectJSTL\projectJSTL\src\main\resources\quests" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="E:\java\projectJSTL\projectJSTL\src\main\resources\db" />
+      <recent name="E:\java\projectJSTL\projectJSTL\src\main\resources\db\" />
+      <recent name="E:\java\projectJSTL\projectJSTL\src\main\resources" />
+      <recent name="E:\java\projectJSTL\projectJSTL\src\main\webapp\mxgraph" />
+      <recent name="E:\java\projectJSTL\projectJSTL\src\main\resources\quests" />
+    </key>
+    <key name="CreateTestDialog.Recents.Supers">
+      <recent name="" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="com.javarush.mashin.projectjstl.controllers" />
+    </key>
+    <key name="CreateTestDialog.RecentsKey">
+      <recent name="com.javarush.mashin.projectjstl.service" />
+      <recent name="com.javarush.mashin.projectjstl.controllers" />
+      <recent name="com.javarush.mashin.projectjstl.entity" />
+      <recent name="com.javarush.mashin.projectjstl.questParser" />
+      <recent name="com.javarush.mashin.projectjstl.commands" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Tomcat Server.Tomcat 10.1.36">
+    <configuration name="LiquiBaseStarter" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.javarush.mashin.projectjstl.LiquiBaseStarter" />
+      <module name="projectJSTL" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.javarush.mashin.projectjstl.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="java in projectJSTL" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="projectJSTL" />
+      <option name="TEST_OBJECT" value="directory" />
+      <dir value="$PROJECT_DIR$/src/test/java" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="projectjstl in projectJSTL" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="projectJSTL" />
+      <option name="TEST_OBJECT" value="directory" />
+      <dir value="$PROJECT_DIR$/src/test/java/com/javarush/mashin/projectjstl" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Tomcat 10.1.36" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="Tomcat 10.1.36" ALTERNATIVE_JRE_ENABLED="true" ALTERNATIVE_JRE_PATH="21">
+      <option name="BROWSER_ID" value="98ca6316-2f89-46d9-a9e5-fa9e2b0625b3" />
+      <option name="UPDATE_ON_FRAME_DEACTIVATION" value="true" />
+      <option name="UPDATE_CLASSES_ON_FRAME_DEACTIVATION" value="true" />
+      <option name="SHOW_DIALOG_ON_UPDATE" value="false" />
+      <option name="UPDATING_POLICY" value="redeploy-artifacts" />
+      <deployment>
+        <artifact name="projectJSTL:war exploded">
+          <settings>
+            <option name="CONTEXT_PATH" value="/" />
+          </settings>
+        </artifact>
+      </deployment>
+      <server-settings>
+        <option name="BASE_DIRECTORY_NAME" value="a78cf732-ddef-48e9-b384-490afb4532e6" />
+      </server-settings>
+      <predefined_log_file enabled="true" id="Tomcat" />
+      <predefined_log_file enabled="true" id="Tomcat Catalina" />
+      <predefined_log_file id="Tomcat Manager" />
+      <predefined_log_file id="Tomcat Host Manager" />
+      <predefined_log_file id="Tomcat Localhost Access" />
+      <RunnerSettings RunnerId="Debug">
+        <option name="DEBUG_PORT" value="55346" />
+      </RunnerSettings>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Cover">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Debug">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Profile">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Run">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <method v="2">
+        <option name="Make" enabled="true" />
+        <option name="BuildArtifacts" enabled="true">
+          <artifact name="projectJSTL:war exploded" />
+        </option>
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.LiquiBaseStarter" />
+        <item itemvalue="JUnit.java in projectJSTL" />
+        <item itemvalue="JUnit.projectjstl in projectJSTL" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-125ca727e0f0-intellij.indexing.shared.core-IU-243.23654.117" />
+        <option value="bundled-js-predefined-d6986cc7102b-822845ee3bb5-JavaScript-IU-243.23654.117" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="StructureViewState">
+    <option name="selectedTab" value="JSP" />
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="c73721ae-0b08-4b42-b525-dedb69f1b5ea" name="Changes" comment="" />
+      <created>1789066492050</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1789066492050</updated>
+      <workItem from="1789066493499" duration="54000" />
+      <workItem from="1789066563787" duration="250000" />
+      <workItem from="1789105278314" duration="599000" />
+      <workItem from="1789148325621" duration="3913000" />
+      <workItem from="1789378612316" duration="105000" />
+      <workItem from="1789752480841" duration="1961000" />
+      <workItem from="1789897644965" duration="1526000" />
+      <workItem from="1789904385570" duration="7700000" />
+      <workItem from="1789912533174" duration="328000" />
+      <workItem from="1789912898142" duration="961000" />
+      <workItem from="1789917922751" duration="7366000" />
+      <workItem from="1789973726299" duration="11971000" />
+      <workItem from="1790056603022" duration="13340000" />
+      <workItem from="1790091791877" duration="3820000" />
+      <workItem from="1790175263108" duration="3457000" />
+      <workItem from="1790251102584" duration="4718000" />
+      <workItem from="1790265509916" duration="3492000" />
+      <workItem from="1790340496617" duration="3782000" />
+      <workItem from="1790353809153" duration="2608000" />
+      <workItem from="1790485570796" duration="15662000" />
+      <workItem from="1790582583418" duration="6221000" />
+      <workItem from="1790874451078" duration="3391000" />
+      <workItem from="1790959279834" duration="3199000" />
+      <workItem from="1791095224639" duration="32000" />
+      <workItem from="1791095272872" duration="23587000" />
+      <workItem from="1791213408316" duration="6739000" />
+      <workItem from="1791302046202" duration="3532000" />
+      <workItem from="1791385306230" duration="3167000" />
+      <workItem from="1791394232284" duration="3133000" />
+      <workItem from="1791443920057" duration="6113000" />
+      <workItem from="1791693755282" duration="11647000" />
+      <workItem from="1791719671705" duration="2935000" />
+      <workItem from="1791723664766" duration="1238000" />
+      <workItem from="1791820588752" duration="7684000" />
+      <workItem from="1791908682201" duration="1146000" />
+      <workItem from="1791990823103" duration="212000" />
+      <workItem from="1791991070725" duration="39000" />
+      <workItem from="1792086373927" duration="567000" />
+      <workItem from="1793034028311" duration="158000" />
+      <workItem from="1793379854763" duration="3261000" />
+      <workItem from="1793383151982" duration="65000" />
+      <workItem from="1793462425463" duration="14544000" />
+      <workItem from="1793689816920" duration="4711000" />
+      <workItem from="1793721670221" duration="3285000" />
+      <workItem from="1793799052568" duration="1922000" />
+      <workItem from="1793804817340" duration="13283000" />
+      <workItem from="1793872824424" duration="4031000" />
+      <workItem from="1793898425331" duration="5118000" />
+      <workItem from="1793980099347" duration="11567000" />
+      <workItem from="1794122582559" duration="30390000" />
+      <workItem from="1794237892796" duration="9088000" />
+      <workItem from="1794325797600" duration="3340000" />
+      <workItem from="1794409707661" duration="2616000" />
+      <workItem from="1794480033166" duration="6040000" />
+      <workItem from="1794491842879" duration="11008000" />
+      <workItem from="1794505224739" duration="81000" />
+      <workItem from="1794585373671" duration="7344000" />
+      <workItem from="1794722314938" duration="9118000" />
+      <workItem from="1794731767262" duration="25125000" />
+      <workItem from="1794841805331" duration="6302000" />
+      <workItem from="1794901576987" duration="3258000" />
+      <workItem from="1794932056225" duration="2975000" />
+      <workItem from="1795014340049" duration="3190000" />
+      <workItem from="1795025536050" duration="4855000" />
+      <workItem from="1795067155233" duration="6838000" />
+      <workItem from="1795182351001" duration="6310000" />
+      <workItem from="1795278876423" duration="3169000" />
+      <workItem from="1795332598753" duration="20243000" />
+      <workItem from="1795438482043" duration="674000" />
+      <workItem from="1795519215227" duration="6702000" />
+      <workItem from="1795535828659" duration="3348000" />
+      <workItem from="1795591077150" duration="1883000" />
+      <workItem from="1795618882040" duration="6504000" />
+      <workItem from="1795693877394" duration="1591000" />
+      <workItem from="1795787106610" duration="390000" />
+      <workItem from="1795787601569" duration="635000" />
+      <workItem from="1795799972280" duration="6149000" />
+      <workItem from="1795940062253" duration="21516000" />
+      <workItem from="1795978541424" duration="882000" />
+      <workItem from="1796141512204" duration="1906000" />
+      <workItem from="1796403508850" duration="1113000" />
+      <workItem from="1796539701165" duration="26583000" />
+      <workItem from="1796624706638" duration="1868000" />
+      <workItem from="1796662065167" duration="3684000" />
+      <workItem from="1796665774943" duration="1288000" />
+    </task>
+    <task id="LOCAL-00001" summary="add mxGraph,add create Quest diagramm">
+      <option name="closed" value="true" />
+      <created>1793992718817</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1793992718817</updated>
+    </task>
+    <task id="LOCAL-00002" summary="add mxGraph,add create Quest diagramm">
+      <option name="closed" value="true" />
+      <created>1793992835949</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1793992835949</updated>
+    </task>
+    <task id="LOCAL-00003" summary="ref: services created session">
+      <option name="closed" value="true" />
+      <created>1796550209131</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1796550209131</updated>
+    </task>
+    <task id="LOCAL-00004" summary="ref: services created session">
+      <option name="closed" value="true" />
+      <created>1796569857255</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1796569857255</updated>
+    </task>
+    <task id="LOCAL-00005" summary="ref: services created session">
+      <option name="closed" value="true" />
+      <created>1796569902339</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1796569902339</updated>
+    </task>
+    <task id="LOCAL-00006" summary="ref: little refactor">
+      <option name="closed" value="true" />
+      <created>1796664653711</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1796664653711</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="add mxGraph,add create Quest diagramm" />
+    <MESSAGE value="ref: services created session" />
+    <MESSAGE value="ref: little refactor" />
+    <option name="LAST_COMMIT_MESSAGE" value="ref: little refactor" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/projectJSTL$PlayerDTOTest.ic" NAME="PlayerDTOTest Coverage Results" MODIFIED="1790531359300" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>com.javarush.mashin.projectjstl.entity.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/projectJSTL$projectjstl_in_projectJSTL.ic" NAME="projectjstl in projectJSTL Coverage Results" MODIFIED="1791826445077" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/projectJSTL$Tomcat_10_1_36.ic" NAME="Tomcat 10.1.36 Coverage Results" MODIFIED="1791707340144" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/projectJSTL$java_in_projectJSTL.ic" NAME="java in projectJSTL Coverage Results" MODIFIED="1791828030884" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/projectJSTL$JsonQuestParserTest.ic" NAME="JsonQuestParserTest Coverage Results" MODIFIED="1790531398068" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>com.javarush.mashin.projectjstl.questParser.*</FILTER>
+    </SUITE>
+  </component>
+</project>
