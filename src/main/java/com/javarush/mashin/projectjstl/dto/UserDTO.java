@@ -36,4 +36,8 @@ public class UserDTO {
 	public int getGameInProgressCount() {
 		return gamesInProgress.size();
 	}
+
+	public void addGameInProgress(Integer questId, String stepId) {
+		gamesInProgress.put(questId, stepId);
+	}
 }

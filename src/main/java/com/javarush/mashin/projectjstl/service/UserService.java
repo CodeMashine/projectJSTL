@@ -129,7 +129,7 @@ public class UserService {
 			Transaction transaction = session.beginTransaction();
 			try {
 				List<UserDTO> userDTOList = new ArrayList<>();
-				List<UserEntity> userEntities = userRepository.getAllUser(session);
+				List<UserEntity> userEntities = userRepository.getAll(session);
 				for (UserEntity userEntity : userEntities) {
 					int userId = userEntity.getId();
 					PlayedGamesEntity playedGamesEntity = playedGamesRepository.getPlayedGamesEntityById(session,
@@ -193,22 +193,61 @@ public class UserService {
 
 
 	// N+1 example
+//	public List<UserDTO> getAllUsersDTO() {
+//		try (Session session = myHibernate.getSession()) {
+//			Transaction transaction = session.beginTransaction();
+//			try {
+//				List<UserEntity> userEntityList = userRepository.getAllUser(session);
+//				List<UserDTO> userDTOList = new ArrayList<>();
+//				for (UserEntity userEntity : userEntityList) {
+//					userDTOList.add(getDTOFromEntity(userEntity));
+//				}
+//				transaction.commit();
+//				return userDTOList;
+//			} catch (Exception e) {
+//				transaction.rollback();
+//				throw new ProjectJSTLException(e);
+//			}
+//		}
+//	}
+
 	public List<UserDTO> getAllUsersDTO() {
 		try (Session session = myHibernate.getSession()) {
 			Transaction transaction = session.beginTransaction();
 			try {
-				List<UserEntity> userEntityList = userRepository.getAllUser(session);
-				List<UserDTO> userDTOList = new ArrayList<>();
-				for (UserEntity userEntity : userEntityList) {
-					userDTOList.add(getDTOFromEntity(userEntity));
-				}
+				List<UserEntity> userEntityList = userRepository.getAll(session);
+				List<GameInProgressEntity> gameInProgressEntityList = gameInProgressRepository.getAll(session);
+				List<PlayedGamesEntity> playedGamesEntityList = playedGamesRepository.getAll(session);
 				transaction.commit();
-				return userDTOList;
+				return userDTOListCombiner(userEntityList, gameInProgressEntityList, playedGamesEntityList);
 			} catch (Exception e) {
 				transaction.rollback();
 				throw new ProjectJSTLException(e);
 			}
 		}
+	}
+
+	private List<UserDTO> userDTOListCombiner(List<UserEntity> userEntityList,
+											  List<GameInProgressEntity> gameInProgressEntityList,
+											  List<PlayedGamesEntity> playedGamesEntityList) {
+		List<UserDTO> userDTOList = new ArrayList<>();
+		for (UserEntity userEntity : userEntityList) {
+			UserDTO userDTO = getDTOFromEntity(userEntity);
+			int id = userEntity.getId();
+			playedGamesEntityList.forEach(playedGamesEntity -> {
+				if(playedGamesEntity.getUserId() == id) {
+					userDTO.setGameWin(playedGamesEntity.getWin());
+					userDTO.setGameLoss(playedGamesEntity.getLose());
+				}
+			});
+			gameInProgressEntityList.forEach(gameInProgressEntity -> {
+				if(gameInProgressEntity.getUserId() == id) {
+					userDTO.addGameInProgress(gameInProgressEntity.getQuestId() , gameInProgressEntity.getStepId());
+				}
+			});
+			userDTOList.add(userDTO);
+		}
+		return userDTOList;
 	}
 
 	private UserDTO getDTOFromEntities(UserEntity userEntity, PlayedGamesEntity playedGamesEntity,

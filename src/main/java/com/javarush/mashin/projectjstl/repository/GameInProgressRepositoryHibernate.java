@@ -28,6 +28,13 @@ public class GameInProgressRepositoryHibernate {
 		session.remove(gip);
 	}
 
+	public List<GameInProgressEntity> getAll(Session session) {
+		return session.createSelectionQuery("from GameInProgressEntity",GameInProgressEntity.class).getResultList();
+
+	}
+
+
+
 	public List<GameInProgressEntity> getAllGameInProgressById(Session session, int userId) {
 		Query<GameInProgressEntity> query = session.createQuery("from GameInProgressEntity where userId=:userId",
 				GameInProgressEntity.class);

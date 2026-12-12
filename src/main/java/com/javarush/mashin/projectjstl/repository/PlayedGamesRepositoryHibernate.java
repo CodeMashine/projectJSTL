@@ -5,6 +5,8 @@ import com.javarush.mashin.projectjstl.entity.PlayedGamesEntity;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 
+import java.util.List;
+
 public class PlayedGamesRepositoryHibernate {
 	MyHibernate myHibernate;
 
@@ -41,4 +43,12 @@ public class PlayedGamesRepositoryHibernate {
 		}
 		return playedGamesEntity;
 	}
+
+	public List<PlayedGamesEntity> getAll(Session session){
+		return session.createSelectionQuery("from PlayedGamesEntity" , PlayedGamesEntity.class).getResultList();
+	}
+
+
+
+
 }
