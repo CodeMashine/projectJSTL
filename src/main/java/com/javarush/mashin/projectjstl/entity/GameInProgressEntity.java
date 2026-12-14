@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name="game_in_progress")
+@Table(name = "game_in_progress")
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
@@ -24,13 +24,12 @@ public class GameInProgressEntity {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;
 
-	@Column (name="user_id")
+	@Column(name = "user_id")
 	private int userId;
 
-	@Column(name="quest_id")
+	@Column(name = "quest_id")
 	private int questId;
 
-	@Column(name="step_id")
+	@Column(name = "step_id")
 	private String stepId;
-	
 }

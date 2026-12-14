@@ -10,13 +10,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c73721ae-0b08-4b42-b525-dedb69f1b5ea" name="Changes" comment="ref: little refactor">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/dto/UserDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/dto/UserDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/repository/GameInProgressRepositoryHibernate.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/repository/GameInProgressRepositoryHibernate.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/repository/PlayedGamesRepositoryHibernate.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/repository/PlayedGamesRepositoryHibernate.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/repository/UserRepositoryHibernate.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/repository/UserRepositoryHibernate.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/GameInProgressEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/GameInProgressEntity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/PlayedGamesEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/PlayedGamesEntity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/hibernate.cfg.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/hibernate.cfg.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,8 +28,8 @@
         <option value="JUnit5 Test Class" />
         <option value="Interface" />
         <option value="Jsp File" />
-        <option value="Class" />
         <option value="JavaScript File" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -391,7 +388,7 @@
       <workItem from="1796624706638" duration="1868000" />
       <workItem from="1796662065167" duration="3684000" />
       <workItem from="1796665774943" duration="1288000" />
-      <workItem from="1797098007792" duration="1855000" />
+      <workItem from="1797098007792" duration="10376000" />
     </task>
     <task id="LOCAL-00001" summary="add mxGraph,add create Quest diagramm">
       <option name="closed" value="true" />
