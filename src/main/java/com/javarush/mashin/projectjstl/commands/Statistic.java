@@ -14,7 +14,7 @@ public class Statistic implements Command {
 
 	@Override
 	public String doGet(HttpServletRequest req) {
-		List<UserDTO> users = userService.getUsersStatistic() ;
+		List<UserDTO> users = userService.getAllUsersDTO() ;
 		req.setAttribute("usersStatistic", users);
 		return getView();
 	}

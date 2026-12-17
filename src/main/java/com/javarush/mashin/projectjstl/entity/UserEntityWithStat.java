@@ -9,26 +9,31 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.MapKey;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.Fetch;
 import org.hibernate.annotations.FetchMode;
 
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 @Entity
 @Table(name = "users", schema = "public")
-@NoArgsConstructor
 @AllArgsConstructor
 @Getter
 @Setter
 
 public class UserEntityWithStat {
+
+	public UserEntityWithStat(){
+		this.playedGames = new PlayedGamesEntity();
+		playedGames.setUser(this);
+	}
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -50,7 +55,8 @@ public class UserEntityWithStat {
 
 	@OneToMany(mappedBy = "user", orphanRemoval = true, cascade = CascadeType.ALL)
 	@Fetch(FetchMode.JOIN)
-	private List<GameInProgress> gameInProgressList;
+	@MapKey(name = "questId")
+	private Map<Integer , GameInProgressEntity > gameInProgressMap = new HashMap<>();
 
 }
 

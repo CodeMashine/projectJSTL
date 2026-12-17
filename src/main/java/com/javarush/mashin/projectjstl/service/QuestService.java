@@ -4,6 +4,7 @@ import com.javarush.mashin.projectjstl.config.MyHibernate;
 import com.javarush.mashin.projectjstl.dto.QuestDTO;
 import com.javarush.mashin.projectjstl.entity.QuestEntity;
 import com.javarush.mashin.projectjstl.dto.QuestionDTO;
+import com.javarush.mashin.projectjstl.entity.UserEntity;
 import com.javarush.mashin.projectjstl.exception.ProjectJSTLException;
 import com.javarush.mashin.projectjstl.questParser.QuestJsonParser;
 import com.javarush.mashin.projectjstl.repository.QuestRepositoryHibernate;
@@ -33,7 +34,7 @@ public class QuestService {
 				QuestEntity rawQuest = questRepository.getById(session, id);
 				String questName = rawQuest.getName();
 				int questId = rawQuest.getId();
-				String authorName = rawQuest.getAuthor().getName();
+				String authorName = resolveAuthorName(rawQuest.getAuthor());
 				String questJson = rawQuest.getRawQuestJson();
 				Map<String, QuestionDTO> questMap = questJsonParser.parse(questJson);
 				QuestDTO questDTO = new QuestDTO(questId, authorName, questName, questMap);
@@ -67,7 +68,8 @@ public class QuestService {
 				List<QuestEntity> rawQuestList = questRepository.getAll(session);
 				Map<Integer, String[]> questMap = new HashMap<>();
 				for (QuestEntity rawQuest : rawQuestList) {
-					String[] names = {rawQuest.getName(), rawQuest.getAuthor().getName()};
+					String authorName = resolveAuthorName(rawQuest.getAuthor());
+					String[] names = {rawQuest.getName(), authorName};
 					questMap.put(rawQuest.getId(), names);
 				}
 				transaction.commit();
@@ -77,6 +79,13 @@ public class QuestService {
 				throw new ProjectJSTLException(e);
 			}
 		}
+	}
+
+	private String resolveAuthorName(UserEntity author) {
+		if (author != null) {
+			return author.getName();
+		}
+		return "Unknown";
 	}
 
 	public void saveQuest(String questName, Integer authorId, String questXml, String Json) {

@@ -2,6 +2,7 @@ package com.javarush.mashin.projectjstl.repository;
 
 import com.javarush.mashin.projectjstl.entity.ROLE;
 import com.javarush.mashin.projectjstl.entity.UserEntity;
+import com.javarush.mashin.projectjstl.entity.UserEntityWithStat;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 
@@ -9,15 +10,14 @@ import java.util.List;
 
 public class UserRepositoryHibernate {
 
-	public UserEntity createUser(Session session, String username, String password, ROLE role) {
-		UserEntity userEntity = new UserEntity();
-		userEntity.setName(username);
-		userEntity.setPassword(password);
-		userEntity.setRole(role);
-		session.persist(userEntity);
-		return userEntity;
+	public UserEntityWithStat createUser(Session session, String username, String password, ROLE role) {
+		UserEntityWithStat UserEntityWithStat = new UserEntityWithStat();
+		UserEntityWithStat.setName(username);
+		UserEntityWithStat.setPassword(password);
+		UserEntityWithStat.setRole(role);
+		session.persist(UserEntityWithStat);
+		return UserEntityWithStat;
 	}
-
 
 	public void deleteUser(Session session, int id) {
 		Query<Integer> query = session.createQuery("DELETE FROM UserEntity WHERE id = :id");
@@ -38,13 +38,18 @@ public class UserRepositoryHibernate {
 		return res;
 	}
 
-	public UserEntity getById(Session session, int id) {
-		return session.find(UserEntity.class, id);
+	public UserEntityWithStat getById(Session session, int id) {
+		return session.find(UserEntityWithStat.class, id);
 	}
 
-	public List<UserEntity> getAll(Session session) {
-//		Query<UserEntity> query = session.createQuery("select u from UserEntity u", UserEntity.class);
-//		return query.list();
-		return session.createSelectionQuery("from UserEntity",UserEntity.class).getResultList();
+	public List<UserEntityWithStat> getAll(Session session) {
+		return session.createSelectionQuery(
+				"from UserEntityWithStat u left join fetch u.gameInProgressMap left join fetch u.playedGames order by "
+						+ "u.id",
+				UserEntityWithStat.class).getResultList();
+	}
+
+	public UserEntityWithStat getUserEntityWithStat(Session session, int userId) {
+		return session.find(UserEntityWithStat.class, userId);
 	}
 }

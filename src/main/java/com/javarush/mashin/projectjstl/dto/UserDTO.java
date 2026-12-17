@@ -1,6 +1,7 @@
 package com.javarush.mashin.projectjstl.dto;
 
 import com.javarush.mashin.projectjstl.entity.ROLE;
+import com.javarush.mashin.projectjstl.intefaces.WinLoseCounter;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -14,7 +15,7 @@ import java.util.Map;
 @Getter
 @Setter
 
-public class UserDTO {
+public class UserDTO implements WinLoseCounter {
 	private int id;
 	private String name;
 	private ROLE role;
@@ -40,4 +41,12 @@ public class UserDTO {
 	public void addGameInProgress(Integer questId, String stepId) {
 		gamesInProgress.put(questId, stepId);
 	}
+
+	public void addWin(){
+		gameWin++;
+	}
+	public void addLose(){
+		gameLoss++;
+	}
+
 }

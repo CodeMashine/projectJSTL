@@ -13,6 +13,11 @@ public class LogIn implements Command {
 		this.userService = userService;
 	}
 
+
+
+
+	//какая то странная логика , я сначала делаю проверяю пароль и логин в фильтре и складываю в случае успеха ид юзера ,
+	// тут опять иду в базу за ним же....
 	@Override
 	public String doPost(HttpServletRequest req) {
 		HttpSession session = req.getSession();

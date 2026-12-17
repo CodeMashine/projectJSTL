@@ -34,7 +34,6 @@
                                 <select class="form-select" name="role">
                                     <option value="Admin">Admin</option>
                                     <option value="User" selected="">User</option>
-                                    <option value="Guest">Guest</option>
                                 </select></div>
 
                             <div class="mb-3">

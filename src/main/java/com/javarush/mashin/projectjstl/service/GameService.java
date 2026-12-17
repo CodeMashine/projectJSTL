@@ -13,18 +13,16 @@ public class GameService {
 		this.userService = userService;
 	}
 
-	public void step(QuestDTO quest, QuestionDTO currentQuestion, UserDTO user) {
-		int userId = user.getId();
-		int questID = quest.getQuestId();
-		Map<Integer, String> gip = user.getGamesInProgress();
-		userService.setGameInProgress(userId, questID, currentQuestion.getId());
-		gip.put(questID, currentQuestion.getId());
+	public void step(QuestDTO quest, QuestionDTO currentQuestion, UserDTO userDTO) {
+		int questId = quest.getQuestId();
+		String stepId = currentQuestion.getId();
+
 		if (currentQuestion.isLose()) {
-			userService.addLoseGame(user, questID);
-			gip.remove(questID);
+			userService.addLoseGame(userDTO, questId);
 		} else if (currentQuestion.isWin()) {
-			userService.addWinGame(user, questID);
-			gip.remove(questID);
+			userService.addWinGame(userDTO, questId);
+		} else {
+			userService.setGameInProgress(userDTO , questId, stepId);
 		}
 	}
 

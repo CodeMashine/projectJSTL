@@ -22,8 +22,7 @@ public class SignUp implements Command {
 		String password = req.getParameter("password");
 		String rawRole = req.getParameter("role");
 		ROLE role = ROLE.valueOf(rawRole.toUpperCase());
-		int id = userService.addUser(username, password, role);
-		UserDTO userDTO = userService.getUserDTO(id);
+		UserDTO userDTO = userService.addUser(username, password, role);
 		session.setAttribute("user", userDTO);
 		return "redirect:" + Urls.HOME;
 	}

@@ -6,40 +6,34 @@ import com.javarush.mashin.projectjstl.entity.PlayedGamesEntity;
 import com.javarush.mashin.projectjstl.entity.ROLE;
 import com.javarush.mashin.projectjstl.dto.UserDTO;
 import com.javarush.mashin.projectjstl.entity.UserEntity;
+import com.javarush.mashin.projectjstl.entity.UserEntityWithStat;
 import com.javarush.mashin.projectjstl.exception.ProjectJSTLException;
-import com.javarush.mashin.projectjstl.repository.GameInProgressRepositoryHibernate;
-import com.javarush.mashin.projectjstl.repository.PlayedGamesRepositoryHibernate;
+import com.javarush.mashin.projectjstl.intefaces.WinLoseCounter;
 import com.javarush.mashin.projectjstl.repository.UserRepositoryHibernate;
+
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class UserService {
 	private UserRepositoryHibernate userRepository;
-	private PlayedGamesRepositoryHibernate playedGamesRepository;
-	private GameInProgressRepositoryHibernate gameInProgressRepository;
 	private MyHibernate myHibernate;
 
-	public UserService(UserRepositoryHibernate userRepository, PlayedGamesRepositoryHibernate playedGamesRepository,
-					   GameInProgressRepositoryHibernate gameInProgressRepository, MyHibernate myHibernate) {
+	public UserService(UserRepositoryHibernate userRepository, MyHibernate myHibernate) {
 		this.userRepository = userRepository;
-		this.playedGamesRepository = playedGamesRepository;
-		this.gameInProgressRepository = gameInProgressRepository;
 		this.myHibernate = myHibernate;
 	}
 
-	public int addUser(String username, String password, ROLE role) {
+	public UserDTO addUser(String username, String password, ROLE role) {
 		try (Session session = myHibernate.getSession()) {
 			Transaction transaction = session.beginTransaction();
 			try {
-				UserEntity user = userRepository.createUser(session, username, password, role);
-				playedGamesRepository.addUser(session, user.getId());
+				UserEntityWithStat user = userRepository.createUser(session, username, password, role);
 				transaction.commit();
-				return user.getId();
+				return getDTOFromUserEntityWithStat(user);
 			} catch (Exception e) {
 				transaction.rollback();
 				throw new ProjectJSTLException(e);
@@ -47,15 +41,27 @@ public class UserService {
 		}
 	}
 
-	public void addLoseGame(UserDTO user, int questId) {
+	public void addLoseGame(UserDTO userDTO, int questId) {
+		addWinLoseGame(userDTO, questId, false);
+	}
+
+	public void addWinGame(UserDTO userDTO, int questId) {
+		addWinLoseGame(userDTO, questId, true);
+	}
+
+	private void addWinLoseGame(UserDTO userDTO, int questId, boolean isWin) {
 		try (Session session = myHibernate.getSession()) {
 			Transaction transaction = session.beginTransaction();
 			try {
-				int userId = user.getId();
-				removeGameInProgressFromUserDTO(user, questId);
-				gameInProgressRepository.removeGameInProgress(session, userId, questId);
-				playedGamesRepository.addLose(session, userId);
+				int userId = userDTO.getId();
+				UserEntityWithStat userEntityWithStat = userRepository.getUserEntityWithStat(session, userId);
+				PlayedGamesEntity playedGames = userEntityWithStat.getPlayedGames();
+				winLoseGameHandler(playedGames, isWin);
+				Map<Integer, GameInProgressEntity> gameInProgressMap = userEntityWithStat.getGameInProgressMap();
+				gameInProgressMap.remove(questId);
 				transaction.commit();
+				winLoseGameHandler(userDTO, isWin);
+				userDTO.getGamesInProgress().remove(questId);
 			} catch (Exception e) {
 				transaction.rollback();
 				throw new ProjectJSTLException(e);
@@ -63,33 +69,37 @@ public class UserService {
 		}
 	}
 
-	public void addWinGame(UserDTO user, int questId) {
-		try (Session session = myHibernate.getSession()) {
-			Transaction transaction = session.beginTransaction();
-			try {
-				int userId = user.getId();
-				removeGameInProgressFromUserDTO(user, questId);
-				gameInProgressRepository.removeGameInProgress(session, userId, questId);
-				playedGamesRepository.addWin(session, userId);
-				transaction.commit();
-			} catch (Exception e) {
-				transaction.rollback();
-				throw new ProjectJSTLException(e);
-			}
+	private void winLoseGameHandler(WinLoseCounter counter, boolean isWin) {
+		if (isWin) {
+			counter.addWin();
+		} else {
+			counter.addLose();
 		}
 	}
 
-	public void setGameInProgress(int userId, int questId, String stepId) {
+	public void setGameInProgress(UserDTO userDTO, int questId, String stepId) {
+		int userId = userDTO.getId();
 		try (Session session = myHibernate.getSession()) {
 			Transaction transaction = session.beginTransaction();
 			try {
-				gameInProgressRepository.setGameInProgress(session, userId, questId, stepId);
+				UserEntityWithStat user = session.find(UserEntityWithStat.class, userId);
+				Map<Integer, GameInProgressEntity> gameInProgressMap = user.getGameInProgressMap();
+
+				GameInProgressEntity gip = gameInProgressMap.get(questId);
+				if (gip != null) {
+					gip.setStepId(stepId);
+				} else {
+					GameInProgressEntity gameInProgress = GameInProgressEntity.builder().user(user).questId(
+							questId).stepId(stepId).build();
+					gameInProgressMap.put(questId, gameInProgress);
+				}
 				transaction.commit();
 			} catch (Exception e) {
 				transaction.rollback();
 				throw new ProjectJSTLException(e);
 			}
 		}
+		userDTO.addGameInProgress(questId, stepId);
 	}
 
 	public Integer authenticate(String username, String password) {
@@ -124,20 +134,14 @@ public class UserService {
 		}
 	}
 
-	public List<UserDTO> getUsersStatistic() {
+	public List<UserDTO> getAllUsersDTO() {
 		try (Session session = myHibernate.getSession()) {
 			Transaction transaction = session.beginTransaction();
 			try {
 				List<UserDTO> userDTOList = new ArrayList<>();
-				List<UserEntity> userEntities = userRepository.getAll(session);
-				for (UserEntity userEntity : userEntities) {
-					int userId = userEntity.getId();
-					PlayedGamesEntity playedGamesEntity = playedGamesRepository.getPlayedGamesEntityById(session,
-							userId);
-					List<GameInProgressEntity> gameInProgressEntity =
-							gameInProgressRepository.getAllGameInProgressById(
-							session, userId);
-					userDTOList.add(getDTOFromEntities(userEntity, playedGamesEntity, gameInProgressEntity));
+				List<UserEntityWithStat> userEntities = userRepository.getAll(session);
+				for (UserEntityWithStat uews : userEntities) {
+					userDTOList.add(getDTOFromUserEntityWithStat(uews));
 				}
 				transaction.commit();
 				return userDTOList;
@@ -152,16 +156,31 @@ public class UserService {
 		try (Session session = myHibernate.getSession()) {
 			Transaction transaction = session.beginTransaction();
 			try {
-				UserEntity user = userRepository.getById(session, userId);
-				PlayedGamesEntity pge = playedGamesRepository.getPlayedGamesEntityById(session, userId);
-				List<GameInProgressEntity> gip = gameInProgressRepository.getAllGameInProgressById(session, userId);
+				UserEntityWithStat user = userRepository.getById(session, userId);
 				transaction.commit();
-				return getDTOFromEntities(user, pge, gip);
+				return getDTOFromUserEntityWithStat(user);
 			} catch (Exception e) {
 				transaction.rollback();
 				throw new ProjectJSTLException(e);
 			}
 		}
+	}
+
+	public UserDTO getDTOFromUserEntityWithStat(UserEntityWithStat uews) {
+		UserDTO userDTO = new UserDTO();
+		userDTO.setId(uews.getId());
+		userDTO.setRole(uews.getRole());
+		userDTO.setName(uews.getName());
+		userDTO.setGameLoss(uews.getPlayedGames().getLose());
+		userDTO.setGameWin(uews.getPlayedGames().getWin());
+
+		var gips = uews.getGameInProgressMap();
+
+		for (GameInProgressEntity gip : gips.values()) {
+			userDTO.addGameInProgress(gip.getQuestId(), gip.getStepId());
+		}
+
+		return userDTO;
 	}
 
 	public void deleteUser(int userId) {
@@ -189,92 +208,5 @@ public class UserService {
 				throw new ProjectJSTLException(e);
 			}
 		}
-	}
-
-
-	// N+1 example
-//	public List<UserDTO> getAllUsersDTO() {
-//		try (Session session = myHibernate.getSession()) {
-//			Transaction transaction = session.beginTransaction();
-//			try {
-//				List<UserEntity> userEntityList = userRepository.getAllUser(session);
-//				List<UserDTO> userDTOList = new ArrayList<>();
-//				for (UserEntity userEntity : userEntityList) {
-//					userDTOList.add(getDTOFromEntity(userEntity));
-//				}
-//				transaction.commit();
-//				return userDTOList;
-//			} catch (Exception e) {
-//				transaction.rollback();
-//				throw new ProjectJSTLException(e);
-//			}
-//		}
-//	}
-
-	public List<UserDTO> getAllUsersDTO() {
-		try (Session session = myHibernate.getSession()) {
-			Transaction transaction = session.beginTransaction();
-			try {
-				List<UserEntity> userEntityList = userRepository.getAll(session);
-				List<GameInProgressEntity> gameInProgressEntityList = gameInProgressRepository.getAll(session);
-				List<PlayedGamesEntity> playedGamesEntityList = playedGamesRepository.getAll(session);
-				transaction.commit();
-				return userDTOListCombiner(userEntityList, gameInProgressEntityList, playedGamesEntityList);
-			} catch (Exception e) {
-				transaction.rollback();
-				throw new ProjectJSTLException(e);
-			}
-		}
-	}
-
-	private List<UserDTO> userDTOListCombiner(List<UserEntity> userEntityList,
-											  List<GameInProgressEntity> gameInProgressEntityList,
-											  List<PlayedGamesEntity> playedGamesEntityList) {
-		List<UserDTO> userDTOList = new ArrayList<>();
-		for (UserEntity userEntity : userEntityList) {
-			UserDTO userDTO = getDTOFromEntity(userEntity);
-			int id = userEntity.getId();
-			playedGamesEntityList.forEach(playedGamesEntity -> {
-				if(playedGamesEntity.getUserId() == id) {
-					userDTO.setGameWin(playedGamesEntity.getWin());
-					userDTO.setGameLoss(playedGamesEntity.getLose());
-				}
-			});
-			gameInProgressEntityList.forEach(gameInProgressEntity -> {
-				if(gameInProgressEntity.getUserId() == id) {
-					userDTO.addGameInProgress(gameInProgressEntity.getQuestId() , gameInProgressEntity.getStepId());
-				}
-			});
-			userDTOList.add(userDTO);
-		}
-		return userDTOList;
-	}
-
-	private UserDTO getDTOFromEntities(UserEntity userEntity, PlayedGamesEntity playedGamesEntity,
-									   List<GameInProgressEntity> gamesInProgressEntity) {
-		Map<Integer, String> map = new HashMap<>();
-		for (GameInProgressEntity gip : gamesInProgressEntity) {
-			map.put(gip.getQuestId(), gip.getStepId());
-		}
-		UserDTO userDTO = new UserDTO();
-		userDTO.setId(userEntity.getId());
-		userDTO.setName(userEntity.getName());
-		userDTO.setRole(userEntity.getRole());
-		userDTO.setGameWin(playedGamesEntity.getWin());
-		userDTO.setGameLoss(playedGamesEntity.getLose());
-		userDTO.setGamesInProgress(map);
-		return userDTO;
-	}
-
-	private UserDTO getDTOFromEntity(UserEntity userEntity) {
-		int id = userEntity.getId();
-		String name = userEntity.getName();
-		ROLE role = userEntity.getRole();
-		return new UserDTO(id, name, role);
-	}
-
-	private void removeGameInProgressFromUserDTO(UserDTO user, int questId) {
-		Map<Integer, String> gamesInProgress = user.getGamesInProgress();
-		gamesInProgress.remove(questId);
 	}
 }

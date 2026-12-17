@@ -14,7 +14,6 @@
         <property name="hibernate.hbm2ddl.auto">validate</property>
         <mapping class="com.javarush.mashin.projectjstl.entity.UserEntity"></mapping>
         <mapping class="com.javarush.mashin.projectjstl.entity.UserEntityWithStat"></mapping>
-        <mapping class="com.javarush.mashin.projectjstl.entity.GameInProgress"></mapping>
         <mapping class="com.javarush.mashin.projectjstl.entity.QuestEntity"></mapping>
         <mapping class="com.javarush.mashin.projectjstl.entity.PlayedGamesEntity"></mapping>
         <mapping class="com.javarush.mashin.projectjstl.entity.GameInProgressEntity"></mapping>

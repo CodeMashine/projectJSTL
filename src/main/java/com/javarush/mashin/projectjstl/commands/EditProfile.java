@@ -2,6 +2,7 @@ package com.javarush.mashin.projectjstl.commands;
 
 import com.javarush.mashin.projectjstl.dto.UserDTO;
 import com.javarush.mashin.projectjstl.service.UserService;
+import com.javarush.mashin.projectjstl.util.Urls;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
@@ -33,6 +34,6 @@ public class EditProfile implements Command {
 			currentUser.setName(nameToEdit);
 		}
 		req.setAttribute("newName", nameToEdit);
-		return this.getView();
+		return "redirect:" + Urls.HOME;
 	}
 }
