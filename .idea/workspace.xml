@@ -11,22 +11,13 @@
   <component name="ChangeListManager">
     <list default="true" id="c73721ae-0b08-4b42-b525-dedb69f1b5ea" name="Changes" comment="ref: little refactor">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/commands/EditProfile.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/commands/EditProfile.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/commands/LogIn.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/commands/LogIn.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/commands/SignUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/commands/SignUp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/commands/Statistic.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/commands/Statistic.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/dto/UserDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/dto/UserDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/GameInProgress.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/GameInProgressEntityold.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/GameInProgressEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/GameInProgressEntity.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/PlayedGamesEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/PlayedGamesEntity.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/UserEntityWithStat.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/UserEntityWithStat.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/repository/GameInProgressRepositoryHibernate.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/repository/PlayedGamesRepositoryHibernate.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/filter/AuthenticationFilter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/filter/CreateUserFilter.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/repository/UserRepositoryHibernate.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/repository/UserRepositoryHibernate.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/service/GameService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/service/GameService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/service/QuestService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/service/QuestService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/service/UserService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/hibernate.cfg.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/hibernate.cfg.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/log-in.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/log-in.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/sign-up.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/sign-up.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -377,7 +368,7 @@
       <workItem from="1797434507593" duration="1567000" />
       <workItem from="1797436326003" duration="328000" />
       <workItem from="1797436758226" duration="4846000" />
-      <workItem from="1797486136248" duration="795000" />
+      <workItem from="1797486136248" duration="5886000" />
     </task>
     <task id="LOCAL-00001" summary="add mxGraph,add create Quest diagramm">
       <option name="closed" value="true" />
@@ -449,21 +440,6 @@
     <MESSAGE value="ref: services created session" />
     <MESSAGE value="ref: little refactor" />
     <option name="LAST_COMMIT_MESSAGE" value="ref: little refactor" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-method">
-          <url>file://$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/commands/SignUp.java</url>
-          <line>18</line>
-          <properties class="com.javarush.mashin.projectjstl.commands.SignUp" method="doPost">
-            <option name="EMULATED" value="true" />
-            <option name="WATCH_EXIT" value="false" />
-          </properties>
-          <option name="timeStamp" value="3" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

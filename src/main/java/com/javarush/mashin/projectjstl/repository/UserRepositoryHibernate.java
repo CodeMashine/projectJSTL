@@ -5,8 +5,10 @@ import com.javarush.mashin.projectjstl.entity.UserEntity;
 import com.javarush.mashin.projectjstl.entity.UserEntityWithStat;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
+import org.hibernate.query.SelectionQuery;
 
 import java.util.List;
+import java.util.Optional;
 
 public class UserRepositoryHibernate {
 
@@ -31,11 +33,13 @@ public class UserRepositoryHibernate {
 		return user.getId();
 	}
 
-	public UserEntity getByName(Session session, String name) {
-		Query<UserEntity> query = session.createQuery("from UserEntity where name = :name",
-				UserEntity.class).setParameter("name", name);
-		UserEntity res = query.uniqueResult();
-		return res;
+	public Optional<UserEntityWithStat> getByName(Session session, String name) {
+		SelectionQuery<UserEntityWithStat> query = session.createSelectionQuery("""
+				from UserEntityWithStat u left join fetch u.gameInProgressMap
+				left join fetch u.playedGames
+				where u.name =:name""", UserEntityWithStat.class).setParameter("name", name);
+		UserEntityWithStat res = query.uniqueResult();
+		return Optional.ofNullable(res);
 	}
 
 	public UserEntityWithStat getById(Session session, int id) {

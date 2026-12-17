@@ -33,8 +33,8 @@
                             <div class="mb-3">
                                 <button class="btn btn-primary d-block w-100" type="submit">Log in</button>
                             </div>
-                            <c:if test="${not empty requestScope.isLogIn}">
-                                <div>ACCESS DENIED</div>
+                            <c:if test="${not empty requestScope.logInError}">
+                                <div>${requestScope.logInError}</div>
                             </c:if>
 
                         </div>

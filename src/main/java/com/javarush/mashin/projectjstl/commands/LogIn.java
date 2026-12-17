@@ -6,6 +6,8 @@ import com.javarush.mashin.projectjstl.util.Urls;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
+import java.util.Optional;
+
 public class LogIn implements Command {
 	private UserService userService;
 
@@ -13,17 +15,20 @@ public class LogIn implements Command {
 		this.userService = userService;
 	}
 
-
-
-
-	//какая то странная логика , я сначала делаю проверяю пароль и логин в фильтре и складываю в случае успеха ид юзера ,
-	// тут опять иду в базу за ним же....
 	@Override
 	public String doPost(HttpServletRequest req) {
 		HttpSession session = req.getSession();
-		Integer userId = (Integer) session.getAttribute("loginId");
-		UserDTO userDTO = userService.getUserDTO(userId);
-		session.setAttribute("user", userDTO);
+		String username = req.getParameter("name");
+		String password = req.getParameter("password");
+
+		Optional<UserDTO> userDtoOpt = userService.authenticate(username, password);
+
+		if (userDtoOpt.isEmpty()) {
+			req.setAttribute("logInError", "Invalid username or password");
+			return getView();
+		}
+		session.setAttribute("user", userDtoOpt.get());
 		return "redirect:" + Urls.HOME;
+
 	}
 }

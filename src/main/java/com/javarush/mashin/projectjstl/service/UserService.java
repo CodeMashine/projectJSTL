@@ -17,6 +17,7 @@ import org.hibernate.Transaction;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class UserService {
 	private UserRepositoryHibernate userRepository;
@@ -102,17 +103,14 @@ public class UserService {
 		userDTO.addGameInProgress(questId, stepId);
 	}
 
-	public Integer authenticate(String username, String password) {
+	public Optional<UserDTO> authenticate(String username, String password) {
 		try (Session session = myHibernate.getSession()) {
 			Transaction transaction = session.beginTransaction();
 			try {
-				UserEntity user = userRepository.getByName(session, username);
-				if (user != null && user.getPassword().equals(password)) {
-					transaction.commit();
-					return user.getId();
-				}
-				transaction.commit();
-				return null;
+				Optional<UserEntityWithStat> userOpt = userRepository.getByName(session, username);
+				Optional<UserDTO> userDto = userOpt.filter(user -> user.getPassword().equals(password)).map(
+						user -> getDTOFromUserEntityWithStat(user));
+				return userDto;
 			} catch (Exception e) {
 				transaction.rollback();
 				throw new ProjectJSTLException(e);
@@ -124,9 +122,9 @@ public class UserService {
 		try (Session session = myHibernate.getSession()) {
 			Transaction transaction = session.beginTransaction();
 			try {
-				UserEntity user = userRepository.getByName(session, username);
+				Optional<UserEntityWithStat> userOpt = userRepository.getByName(session, username);
 				transaction.commit();
-				return user != null && user.getName().equals(username);
+				return userOpt.map(user -> user.getName().equals(username)).orElse(false);
 			} catch (Exception e) {
 				transaction.rollback();
 				throw new ProjectJSTLException(e);

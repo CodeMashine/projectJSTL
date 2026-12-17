@@ -34,7 +34,11 @@
                                 <select class="form-select" name="role">
                                     <option value="Admin">Admin</option>
                                     <option value="User" selected="">User</option>
-                                </select></div>
+                                </select>
+                            </div>
+                            <c:if test="${not empty requestScope.sigUpError}">
+                                <div>${requestScope.sigUpError}</div>
+                            </c:if>
 
                             <div class="mb-3">
                                 <button class="btn btn-primary d-block w-100" type="submit">Sign up</button>

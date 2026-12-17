@@ -17,8 +17,14 @@ public class SignUp implements Command {
 
 	@Override
 	public String doPost(HttpServletRequest req) {
-		HttpSession session = req.getSession();
 		String username = req.getParameter("name");
+		boolean userNameIsAlreadyExist = userService.checkUserName(username);
+		if (userNameIsAlreadyExist) {
+			req.setAttribute("sigUpError", "Username is already taken");
+			return getView();
+		}
+
+		HttpSession session = req.getSession();
 		String password = req.getParameter("password");
 		String rawRole = req.getParameter("role");
 		ROLE role = ROLE.valueOf(rawRole.toUpperCase());
