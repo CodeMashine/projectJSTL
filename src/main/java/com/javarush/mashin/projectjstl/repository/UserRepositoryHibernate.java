@@ -3,8 +3,12 @@ package com.javarush.mashin.projectjstl.repository;
 import com.javarush.mashin.projectjstl.entity.ROLE;
 import com.javarush.mashin.projectjstl.entity.UserEntity;
 import com.javarush.mashin.projectjstl.entity.UserEntityWithStat;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.JoinType;
+import jakarta.persistence.criteria.Root;
 import org.hibernate.Session;
-import org.hibernate.query.Query;
+import org.hibernate.query.MutationQuery;
 import org.hibernate.query.SelectionQuery;
 
 import java.util.List;
@@ -13,16 +17,16 @@ import java.util.Optional;
 public class UserRepositoryHibernate {
 
 	public UserEntityWithStat createUser(Session session, String username, String password, ROLE role) {
-		UserEntityWithStat UserEntityWithStat = new UserEntityWithStat();
-		UserEntityWithStat.setName(username);
-		UserEntityWithStat.setPassword(password);
-		UserEntityWithStat.setRole(role);
-		session.persist(UserEntityWithStat);
-		return UserEntityWithStat;
+		UserEntityWithStat userEntityWithStat = new UserEntityWithStat();
+		userEntityWithStat.setName(username);
+		userEntityWithStat.setPassword(password);
+		userEntityWithStat.setRole(role);
+		session.persist(userEntityWithStat);
+		return userEntityWithStat;
 	}
 
 	public void deleteUser(Session session, int id) {
-		Query<Integer> query = session.createQuery("DELETE FROM UserEntity WHERE id = :id");
+		MutationQuery query = session.createMutationQuery("DELETE FROM UserEntity WHERE id = :id");
 		query.setParameter("id", id);
 		query.executeUpdate();
 	}
@@ -43,6 +47,14 @@ public class UserRepositoryHibernate {
 	}
 
 	public UserEntityWithStat getById(Session session, int id) {
+		// criteria api test
+//		CriteriaBuilder cb = session.getCriteriaBuilder();
+//		CriteriaQuery<UserEntityWithStat> query = cb.createQuery(UserEntityWithStat.class);
+//		Root<UserEntityWithStat> root = query.from(UserEntityWithStat.class);
+//		root.fetch("gameInProgressMap", JoinType.LEFT);
+//		root.fetch("playedGames", JoinType.LEFT);
+//		query.select(root).where(cb.equal(root.get("id"), id));
+//		return session.createSelectionQuery(query).uniqueResult();
 		return session.find(UserEntityWithStat.class, id);
 	}
 
@@ -51,9 +63,5 @@ public class UserRepositoryHibernate {
 				"from UserEntityWithStat u left join fetch u.gameInProgressMap left join fetch u.playedGames order by "
 						+ "u.id",
 				UserEntityWithStat.class).getResultList();
-	}
-
-	public UserEntityWithStat getUserEntityWithStat(Session session, int userId) {
-		return session.find(UserEntityWithStat.class, userId);
 	}
 }

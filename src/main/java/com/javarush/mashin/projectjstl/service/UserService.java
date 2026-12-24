@@ -55,7 +55,7 @@ public class UserService {
 			Transaction transaction = session.beginTransaction();
 			try {
 				int userId = userDTO.getId();
-				UserEntityWithStat userEntityWithStat = userRepository.getUserEntityWithStat(session, userId);
+				UserEntityWithStat userEntityWithStat = userRepository.getById(session, userId);
 				PlayedGamesEntity playedGames = userEntityWithStat.getPlayedGames();
 				winLoseGameHandler(playedGames, isWin);
 				Map<Integer, GameInProgressEntity> gameInProgressMap = userEntityWithStat.getGameInProgressMap();
@@ -83,7 +83,7 @@ public class UserService {
 		try (Session session = myHibernate.getSession()) {
 			Transaction transaction = session.beginTransaction();
 			try {
-				UserEntityWithStat user = session.find(UserEntityWithStat.class, userId);
+				UserEntityWithStat user = userRepository.getById(session, userId);
 				Map<Integer, GameInProgressEntity> gameInProgressMap = user.getGameInProgressMap();
 
 				GameInProgressEntity gip = gameInProgressMap.get(questId);
@@ -110,6 +110,7 @@ public class UserService {
 				Optional<UserEntityWithStat> userOpt = userRepository.getByName(session, username);
 				Optional<UserDTO> userDto = userOpt.filter(user -> user.getPassword().equals(password)).map(
 						user -> getDTOFromUserEntityWithStat(user));
+				transaction.commit();
 				return userDto;
 			} catch (Exception e) {
 				transaction.rollback();
@@ -164,7 +165,7 @@ public class UserService {
 		}
 	}
 
-	public UserDTO getDTOFromUserEntityWithStat(UserEntityWithStat uews) {
+	private UserDTO getDTOFromUserEntityWithStat(UserEntityWithStat uews) {
 		UserDTO userDTO = new UserDTO();
 		userDTO.setId(uews.getId());
 		userDTO.setRole(uews.getRole());
