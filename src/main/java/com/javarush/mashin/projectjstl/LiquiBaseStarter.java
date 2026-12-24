@@ -12,7 +12,7 @@ public class LiquiBaseStarter {
 			CommandScope update = new CommandScope("update");
 
 			update.addArgumentValue("changelogFile", "db/changelog.xml");
-			update.addArgumentValue("url", "jdbc:postgresql://localhost:9999/quest_app_db");
+			update.addArgumentValue("url", "jdbc:postgresql://localhost:5432/game");
 			update.addArgumentValue("username", "postgres");
 			update.addArgumentValue("password", "postgres");
 

@@ -38,7 +38,7 @@
 
 
     <changeSet id="06-12-add-quest" author="mashin">
-        <insert tableName="users">
+        <insert tableName="quests">
             <column name="author_id">1</column>
             <column name="quest_name">нло квест</column>
             <column name="quest_xml">
