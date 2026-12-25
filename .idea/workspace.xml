@@ -11,21 +11,10 @@
   <component name="ChangeListManager">
     <list default="true" id="c73721ae-0b08-4b42-b525-dedb69f1b5ea" name="Changes" comment="ref: little refactor">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/readme.md" beforeDir="false" afterPath="$PROJECT_DIR$/readme.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/commands/QuestPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/commands/QuestPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/dto/QuestionDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/dto/QuestionDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/GameInProgressEntityold.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/questParser/QuestJsonParser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/questParser/QuestJsonParser.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/edit-profile.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/edit-profile.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/edit-users.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/edit-users.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/home.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/home.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/log-in.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/log-in.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/quest-editor.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/quest-editor.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/quest-management.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/quest-management.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/quest-page.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/quest-page.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/sign-up.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/sign-up.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/statistic.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/statistic.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/javarush/mashin/projectjstl/service/UserServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/javarush/mashin/projectjstl/service/UserServiceTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/quests/elfQuest.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/quests/ufoQuest.json" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -96,52 +85,52 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.LiquiBaseStarter.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.HttpResolverTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.JsonQuestParserTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.JsonQuestParserTest.questHaveLose.executor&quot;: &quot;Debug&quot;,
-    &quot;JUnit.JsonQuestParserTest.questHaveStart.executor&quot;: &quot;Debug&quot;,
-    &quot;JUnit.JsonQuestParserTest.questHaveWin.executor&quot;: &quot;Debug&quot;,
-    &quot;JUnit.JsonQuestParserTest.questIsParsedCorrectly.executor&quot;: &quot;Debug&quot;,
-    &quot;JUnit.PlayerDTOTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.java in projectJSTL.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.projectjstl in projectJSTL.executor&quot;: &quot;Coverage&quot;,
-    &quot;Maven.projectJSTL [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.projectJSTL [compile].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.projectJSTL [install].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.projectJSTL [package].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.projectJSTL [test].executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;Tomcat Server.Tomcat 10.1.36.executor&quot;: &quot;Run&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;hibernate&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;E:/java/projectJSTL/projectJSTL/src/main/webapp/mxgraph/mxClient.min.js&quot;,
-    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.35747126&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.sourceCode.General&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.LiquiBaseStarter.executor": "Run",
+    "JUnit.HttpResolverTest.executor": "Run",
+    "JUnit.JsonQuestParserTest.executor": "Run",
+    "JUnit.JsonQuestParserTest.questHaveLose.executor": "Debug",
+    "JUnit.JsonQuestParserTest.questHaveStart.executor": "Debug",
+    "JUnit.JsonQuestParserTest.questHaveWin.executor": "Debug",
+    "JUnit.JsonQuestParserTest.questIsParsedCorrectly.executor": "Debug",
+    "JUnit.PlayerDTOTest.executor": "Coverage",
+    "JUnit.java in projectJSTL.executor": "Coverage",
+    "JUnit.projectjstl in projectJSTL.executor": "Coverage",
+    "Maven.projectJSTL [clean].executor": "Run",
+    "Maven.projectJSTL [compile].executor": "Run",
+    "Maven.projectJSTL [install].executor": "Run",
+    "Maven.projectJSTL [package].executor": "Run",
+    "Maven.projectJSTL [test].executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "Tomcat Server.Tomcat 10.1.36.executor": "Run",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
+    "git-widget-placeholder": "hibernate",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "E:/java/projectJSTL/projectJSTL/src/main/webapp/mxgraph/mxClient.min.js",
+    "list.type.of.created.stylesheet": "CSS",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.35747126",
+    "settings.editor.selected.configurable": "preferences.sourceCode.Java",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;postgresql&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "postgresql"
     ],
-    &quot;com.intellij.ide.scratch.LRUPopupBuilder$1/SQL Dialect&quot;: [
-      &quot;PostgreSQL&quot;
+    "com.intellij.ide.scratch.LRUPopupBuilder$1/SQL Dialect": [
+      "PostgreSQL"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="E:\java\projectJSTL\projectJSTL\src\main\resources\quests" />
@@ -412,7 +401,7 @@
       <workItem from="1797486136248" duration="11453000" />
       <workItem from="1798041579204" duration="3526000" />
       <workItem from="1798139544805" duration="3393000" />
-      <workItem from="1798180186593" duration="6073000" />
+      <workItem from="1798180186593" duration="9478000" />
     </task>
     <task id="LOCAL-00001" summary="add mxGraph,add create Quest diagramm">
       <option name="closed" value="true" />

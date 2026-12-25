@@ -13,6 +13,7 @@ import com.javarush.mashin.projectjstl.repository.UserRepositoryHibernate;
 
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.query.MutationQuery;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -62,7 +63,8 @@ public class UserService {
 				gameInProgressMap.remove(questId);
 				transaction.commit();
 				winLoseGameHandler(userDTO, isWin);
-				userDTO.getGamesInProgress().remove(questId);
+				userDTO.getGamesInProgress()
+						.remove(questId);
 			} catch (Exception e) {
 				transaction.rollback();
 				throw new ProjectJSTLException(e);
@@ -83,16 +85,23 @@ public class UserService {
 		try (Session session = myHibernate.getSession()) {
 			Transaction transaction = session.beginTransaction();
 			try {
-				UserEntityWithStat user = userRepository.getById(session, userId);
-				Map<Integer, GameInProgressEntity> gameInProgressMap = user.getGameInProgressMap();
+				int updated = session.createMutationQuery("""
+								update GameInProgressEntity g set g.stepId = :stepId where g.user.id = :userId and g
+								.questId = :questId 
+								""")
+						.setParameter("stepId", stepId)
+						.setParameter("userId", userId)
+						.setParameter("questId", questId)
+						.executeUpdate();
 
-				GameInProgressEntity gip = gameInProgressMap.get(questId);
-				if (gip != null) {
-					gip.setStepId(stepId);
-				} else {
-					GameInProgressEntity gameInProgress = GameInProgressEntity.builder().user(user).questId(
-							questId).stepId(stepId).build();
-					gameInProgressMap.put(questId, gameInProgress);
+				if (updated == 0) {
+					UserEntityWithStat userEntityWithStat = session.getReference(UserEntityWithStat.class, userId);
+					GameInProgressEntity gameInProgressEntity = GameInProgressEntity.builder()
+							.user(userEntityWithStat)
+							.questId(questId)
+							.stepId(stepId)
+							.build();
+					session.persist(gameInProgressEntity);
 				}
 				transaction.commit();
 			} catch (Exception e) {
@@ -108,8 +117,9 @@ public class UserService {
 			Transaction transaction = session.beginTransaction();
 			try {
 				Optional<UserEntityWithStat> userOpt = userRepository.getByName(session, username);
-				Optional<UserDTO> userDto = userOpt.filter(user -> user.getPassword().equals(password)).map(
-						user -> getDTOFromUserEntityWithStat(user));
+				Optional<UserDTO> userDto = userOpt.filter(user -> user.getPassword()
+								.equals(password))
+						.map(user -> getDTOFromUserEntityWithStat(user));
 				transaction.commit();
 				return userDto;
 			} catch (Exception e) {
@@ -125,7 +135,9 @@ public class UserService {
 			try {
 				Optional<UserEntityWithStat> userOpt = userRepository.getByName(session, username);
 				transaction.commit();
-				return userOpt.map(user -> user.getName().equals(username)).orElse(false);
+				return userOpt.map(user -> user.getName()
+								.equals(username))
+						.orElse(false);
 			} catch (Exception e) {
 				transaction.rollback();
 				throw new ProjectJSTLException(e);
@@ -170,8 +182,10 @@ public class UserService {
 		userDTO.setId(uews.getId());
 		userDTO.setRole(uews.getRole());
 		userDTO.setName(uews.getName());
-		userDTO.setGameLoss(uews.getPlayedGames().getLose());
-		userDTO.setGameWin(uews.getPlayedGames().getWin());
+		userDTO.setGameLoss(uews.getPlayedGames()
+				.getLose());
+		userDTO.setGameWin(uews.getPlayedGames()
+				.getWin());
 
 		var gips = uews.getGameInProgressMap();
 
