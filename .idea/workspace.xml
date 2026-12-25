@@ -11,10 +11,10 @@
   <component name="ChangeListManager">
     <list default="true" id="c73721ae-0b08-4b42-b525-dedb69f1b5ea" name="Changes" comment="ref: little refactor">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/commands/QuestPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/commands/QuestPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/dto/UserDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/dto/UserDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/PlayedGamesEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/PlayedGamesEntity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/UserEntityWithStat.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/UserEntityWithStat.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/service/UserService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/quests/elfQuest.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/quests/ufoQuest.json" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,11 +26,11 @@
       <list>
         <option value="CSS File" />
         <option value="Enum" />
-        <option value="JUnit5 Test Class" />
         <option value="Jsp File" />
         <option value="JavaScript File" />
         <option value="Class" />
         <option value="Interface" />
+        <option value="JUnit5 Test Class" />
       </list>
     </option>
   </component>
@@ -95,6 +95,8 @@
     "JUnit.JsonQuestParserTest.questHaveWin.executor": "Debug",
     "JUnit.JsonQuestParserTest.questIsParsedCorrectly.executor": "Debug",
     "JUnit.PlayerDTOTest.executor": "Coverage",
+    "JUnit.UserServiceUT.executor": "Run",
+    "JUnit.UserServiceUT.successAddUser.executor": "Run",
     "JUnit.java in projectJSTL.executor": "Coverage",
     "JUnit.projectjstl in projectJSTL.executor": "Coverage",
     "Maven.projectJSTL [clean].executor": "Run",
@@ -163,7 +165,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Tomcat Server.Tomcat 10.1.36">
+  <component name="RunManager" selected="JUnit.UserServiceUT">
     <configuration name="LiquiBaseStarter" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.javarush.mashin.projectjstl.LiquiBaseStarter" />
       <module name="projectJSTL" />
@@ -188,6 +190,37 @@
       <option name="PACKAGE_NAME" value="com.javarush.mashin.projectjstl.controllers" />
       <option name="MAIN_CLASS_NAME" value="com.javarush.mashin.projectjstl.controllers.HttpResolverTest" />
       <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="UserServiceUT" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="projectJSTL" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.javarush.mashin.projectjstl.service.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.javarush.mashin.projectjstl.service" />
+      <option name="MAIN_CLASS_NAME" value="com.javarush.mashin.projectjstl.service.UserServiceUT" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="UserServiceUT.successAddUser" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="projectJSTL" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.javarush.mashin.projectjstl.service.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.javarush.mashin.projectjstl.service" />
+      <option name="MAIN_CLASS_NAME" value="com.javarush.mashin.projectjstl.service.UserServiceUT" />
+      <option name="METHOD_NAME" value="successAddUser" />
+      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -285,6 +318,8 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.UserServiceUT" />
+        <item itemvalue="JUnit.UserServiceUT.successAddUser" />
         <item itemvalue="JUnit.HttpResolverTest" />
         <item itemvalue="Application.LiquiBaseStarter" />
       </list>
@@ -401,7 +436,7 @@
       <workItem from="1797486136248" duration="11453000" />
       <workItem from="1798041579204" duration="3526000" />
       <workItem from="1798139544805" duration="3393000" />
-      <workItem from="1798180186593" duration="9478000" />
+      <workItem from="1798180186593" duration="15156000" />
     </task>
     <task id="LOCAL-00001" summary="add mxGraph,add create Quest diagramm">
       <option name="closed" value="true" />

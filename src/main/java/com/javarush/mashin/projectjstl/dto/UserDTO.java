@@ -3,6 +3,7 @@ package com.javarush.mashin.projectjstl.dto;
 import com.javarush.mashin.projectjstl.entity.ROLE;
 import com.javarush.mashin.projectjstl.intefaces.WinLoseCounter;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -14,6 +15,7 @@ import java.util.Map;
 @AllArgsConstructor
 @Getter
 @Setter
+@Builder
 
 public class UserDTO implements WinLoseCounter {
 	private int id;

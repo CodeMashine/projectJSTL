@@ -5,7 +5,6 @@ import com.javarush.mashin.projectjstl.entity.GameInProgressEntity;
 import com.javarush.mashin.projectjstl.entity.PlayedGamesEntity;
 import com.javarush.mashin.projectjstl.entity.ROLE;
 import com.javarush.mashin.projectjstl.dto.UserDTO;
-import com.javarush.mashin.projectjstl.entity.UserEntity;
 import com.javarush.mashin.projectjstl.entity.UserEntityWithStat;
 import com.javarush.mashin.projectjstl.exception.ProjectJSTLException;
 import com.javarush.mashin.projectjstl.intefaces.WinLoseCounter;
@@ -13,12 +12,12 @@ import com.javarush.mashin.projectjstl.repository.UserRepositoryHibernate;
 
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.query.MutationQuery;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+
 
 public class UserService {
 	private UserRepositoryHibernate userRepository;
@@ -119,7 +118,7 @@ public class UserService {
 				Optional<UserEntityWithStat> userOpt = userRepository.getByName(session, username);
 				Optional<UserDTO> userDto = userOpt.filter(user -> user.getPassword()
 								.equals(password))
-						.map(user -> getDTOFromUserEntityWithStat(user));
+						.map(this::getDTOFromUserEntityWithStat);
 				transaction.commit();
 				return userDto;
 			} catch (Exception e) {
