@@ -116,11 +116,11 @@ public class UserService {
 			Transaction transaction = session.beginTransaction();
 			try {
 				Optional<UserEntityWithStat> userOpt = userRepository.getByName(session, username);
-				Optional<UserDTO> userDto = userOpt.filter(user -> user.getPassword()
+				Optional<UserDTO> userDTO = userOpt.filter(user -> user.getPassword()
 								.equals(password))
 						.map(this::getDTOFromUserEntityWithStat);
 				transaction.commit();
-				return userDto;
+				return userDTO;
 			} catch (Exception e) {
 				transaction.rollback();
 				throw new ProjectJSTLException(e);

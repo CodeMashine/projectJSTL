@@ -39,9 +39,10 @@ public class UserRepositoryHibernate {
 
 	public Optional<UserEntityWithStat> getByName(Session session, String name) {
 		SelectionQuery<UserEntityWithStat> query = session.createSelectionQuery("""
-				from UserEntityWithStat u left join fetch u.gameInProgressMap
-				left join fetch u.playedGames
-				where u.name =:name""", UserEntityWithStat.class).setParameter("name", name);
+						from UserEntityWithStat u left join fetch u.gameInProgressMap
+						left join fetch u.playedGames
+						where u.name =:name""", UserEntityWithStat.class)
+				.setParameter("name", name);
 		UserEntityWithStat res = query.uniqueResult();
 		return Optional.ofNullable(res);
 	}
@@ -60,8 +61,9 @@ public class UserRepositoryHibernate {
 
 	public List<UserEntityWithStat> getAll(Session session) {
 		return session.createSelectionQuery(
-				"from UserEntityWithStat u left join fetch u.gameInProgressMap left join fetch u.playedGames order by "
-						+ "u.id",
-				UserEntityWithStat.class).getResultList();
+						"from UserEntityWithStat u left join fetch u.gameInProgressMap left join fetch u.playedGames "
+								+ "order by " + "u.id",
+						UserEntityWithStat.class)
+				.getResultList();
 	}
 }

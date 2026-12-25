@@ -11,10 +11,9 @@
   <component name="ChangeListManager">
     <list default="true" id="c73721ae-0b08-4b42-b525-dedb69f1b5ea" name="Changes" comment="ref: little refactor">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/dto/UserDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/dto/UserDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/PlayedGamesEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/PlayedGamesEntity.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/UserEntityWithStat.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/entity/UserEntityWithStat.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/repository/UserRepositoryHibernate.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/repository/UserRepositoryHibernate.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/javarush/mashin/projectjstl/service/UserServiceUT.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/javarush/mashin/projectjstl/service/UserServiceUT.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -165,7 +164,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="JUnit.UserServiceUT">
+  <component name="RunManager" selected="JUnit.UserServiceUT.authenticateDenied">
     <configuration name="LiquiBaseStarter" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.javarush.mashin.projectjstl.LiquiBaseStarter" />
       <module name="projectJSTL" />
@@ -205,6 +204,22 @@
       <option name="PACKAGE_NAME" value="com.javarush.mashin.projectjstl.service" />
       <option name="MAIN_CLASS_NAME" value="com.javarush.mashin.projectjstl.service.UserServiceUT" />
       <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="UserServiceUT.authenticateDenied" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="projectJSTL" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.javarush.mashin.projectjstl.service.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.javarush.mashin.projectjstl.service" />
+      <option name="MAIN_CLASS_NAME" value="com.javarush.mashin.projectjstl.service.UserServiceUT" />
+      <option name="METHOD_NAME" value="authenticateDenied" />
+      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -318,6 +333,7 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.UserServiceUT.authenticateDenied" />
         <item itemvalue="JUnit.UserServiceUT" />
         <item itemvalue="JUnit.UserServiceUT.successAddUser" />
         <item itemvalue="JUnit.HttpResolverTest" />
@@ -436,7 +452,7 @@
       <workItem from="1797486136248" duration="11453000" />
       <workItem from="1798041579204" duration="3526000" />
       <workItem from="1798139544805" duration="3393000" />
-      <workItem from="1798180186593" duration="15156000" />
+      <workItem from="1798180186593" duration="17184000" />
     </task>
     <task id="LOCAL-00001" summary="add mxGraph,add create Quest diagramm">
       <option name="closed" value="true" />
