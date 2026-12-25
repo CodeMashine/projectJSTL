@@ -52,6 +52,7 @@ public class QuestPage implements Command {
 		session.removeAttribute("previousStep");
 		QuestDTO quest = questService.getQuest(questId);
 		String currentQuestionId = getOrDefaultQuestStep(questId,req);
+//		String currentQuestionId = getOrDefaultQuestStep(quest,req);
 		QuestionDTO currentQuestion = quest.getQuestion(currentQuestionId);
 		saveDataToReq(req, questId,quest.getQuestName(),currentQuestion);
 	}
@@ -73,6 +74,16 @@ public class QuestPage implements Command {
 	private String getFirstStep(Integer questId) {
 		return questService.getQuestFirstStep(questId);
 	}
+
+	private String getOrDefaultQuestStep(QuestDTO quest, HttpServletRequest req) {
+		String currentStep = req.getParameter("nextStep");
+		if (currentStep == null) {
+			return quest.getFirstQuestionId();
+		}
+		return currentStep;
+	}
+
+
 
 	private Integer getOrDefaultQuestId(HttpServletRequest req) {
 		String rawQuestId = req.getParameter("questId");

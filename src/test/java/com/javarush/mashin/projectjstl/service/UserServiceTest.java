@@ -1,9 +1,9 @@
 //package com.javarush.mashin.projectjstl.service;
 //
+//import com.javarush.mashin.projectjstl.dto.UserDTO;
 //import com.javarush.mashin.projectjstl.entity.ROLE;
-//import com.javarush.mashin.projectjstl.entity.UserDTO;
-//import com.javarush.mashin.projectjstl.entity.UserStatDTO;
-//import com.javarush.mashin.projectjstl.repository.UserRepository;
+//import com.javarush.mashin.projectjstl.dto.UserDTO;
+//import com.javarush.mashin.projectjstl.repository.UserRepositoryHibernate;
 //import org.junit.jupiter.api.BeforeEach;
 //import org.junit.jupiter.api.Test;
 //
@@ -16,12 +16,12 @@
 //	private static final ROLE TEST_ROLE = ROLE.USER;
 //
 //	private UserService userService;
-//	private UserRepository userRepository;
+//	private UserRepositoryHibernate userRepository;
 //
 //	@BeforeEach
 //	void setUp() {
-//		this.userRepository = new UserRepositoryOld();
-//		this.userService = new UserServiceOLD(userRepository);
+//		this.userRepository = new UserRepositoryHibernate();
+//		this.userService = new UserService(userRepository);
 //	}
 //
 //	@Test
@@ -63,7 +63,6 @@
 //	@Test
 //	void statisticUsersShouldHaveAnotherClass(){
 //		assertInstanceOf(UserStatDTO.class, userService.getUsersStatistic().get(0));
-//
 //	}
 //
 //}

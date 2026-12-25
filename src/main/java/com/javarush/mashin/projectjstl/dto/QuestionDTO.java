@@ -10,7 +10,6 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 
-
 public class QuestionDTO {
 	private String id;
 	private String stepName;
