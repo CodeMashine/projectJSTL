@@ -1,5 +1,6 @@
 package com.javarush.mashin.projectjstl.controllers;
 
+import com.javarush.mashin.projectjstl.config.LiquiBaseStarter;
 import com.javarush.mashin.projectjstl.config.BeanFactory;
 import com.javarush.mashin.projectjstl.commands.Command;
 import com.javarush.mashin.projectjstl.config.Config;
@@ -23,9 +24,9 @@ public class FrontController extends HttpServlet {
 	@Override
 	public void init() throws ServletException {
 		super.init();
-		BeanFactory.getBean(UserService.class);
+		LiquiBaseStarter LBase = BeanFactory.getBean(LiquiBaseStarter.class);
+		LBase.runMigrations();
 		BeanFactory.getBean(Config.class);
-		BeanFactory.getBean(MyHibernate.class);
 	}
 
 	@Override

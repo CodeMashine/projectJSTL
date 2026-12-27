@@ -10,10 +10,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c73721ae-0b08-4b42-b525-dedb69f1b5ea" name="Changes" comment="ref: little refactor">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/config/LiquiBaseStarter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/repository/UserRepositoryHibernate.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/repository/UserRepositoryHibernate.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/service/UserService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/javarush/mashin/projectjstl/service/UserServiceUT.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/javarush/mashin/projectjstl/service/UserServiceUT.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/LiquiBaseStarter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/config/Config.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/config/Config.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/config/MyHibernate.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/config/MyHibernate.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/controllers/FrontController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/controllers/FrontController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/hibernate.cfg.xml" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -27,9 +32,9 @@
         <option value="Enum" />
         <option value="Jsp File" />
         <option value="JavaScript File" />
-        <option value="Class" />
         <option value="Interface" />
         <option value="JUnit5 Test Class" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -94,6 +99,7 @@
     "JUnit.JsonQuestParserTest.questHaveWin.executor": "Debug",
     "JUnit.JsonQuestParserTest.questIsParsedCorrectly.executor": "Debug",
     "JUnit.PlayerDTOTest.executor": "Coverage",
+    "JUnit.UserServiceUT.authenticateDenied.executor": "Run",
     "JUnit.UserServiceUT.executor": "Run",
     "JUnit.UserServiceUT.successAddUser.executor": "Run",
     "JUnit.java in projectJSTL.executor": "Coverage",
@@ -120,7 +126,7 @@
     "project.structure.last.edited": "Project",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.35747126",
-    "settings.editor.selected.configurable": "preferences.sourceCode.Java",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
     "vue.rearranger.settings.migration": "true"
   },
   "keyToStringList": {
@@ -137,11 +143,11 @@
       <recent name="E:\java\projectJSTL\projectJSTL\src\main\resources\quests" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="E:\java\projectJSTL\projectJSTL\src\main\java\com\javarush\mashin\projectjstl\util" />
       <recent name="E:\java\projectJSTL\projectJSTL\src\main\resources\db\history\2026\" />
       <recent name="E:\java\projectJSTL\projectJSTL\src\main\resources\db" />
       <recent name="E:\java\projectJSTL\projectJSTL\src\main\resources\db\" />
       <recent name="E:\java\projectJSTL\projectJSTL\src\main\resources" />
-      <recent name="E:\java\projectJSTL\projectJSTL\src\main\webapp\mxgraph" />
     </key>
     <key name="CreateTestDialog.Recents.Supers">
       <recent name="" />
@@ -164,13 +170,13 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="JUnit.UserServiceUT.authenticateDenied">
+  <component name="RunManager" selected="Tomcat Server.Tomcat 10.1.36">
     <configuration name="LiquiBaseStarter" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="com.javarush.mashin.projectjstl.LiquiBaseStarter" />
+      <option name="MAIN_CLASS_NAME" value="com.javarush.mashin.projectjstl.config.LiquiBaseStarter" />
       <module name="projectJSTL" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.javarush.mashin.projectjstl.*" />
+          <option name="PATTERN" value="com.javarush.mashin.projectjstl.config.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -452,7 +458,11 @@
       <workItem from="1797486136248" duration="11453000" />
       <workItem from="1798041579204" duration="3526000" />
       <workItem from="1798139544805" duration="3393000" />
-      <workItem from="1798180186593" duration="17184000" />
+      <workItem from="1798180186593" duration="17933000" />
+      <workItem from="1798283949218" duration="110000" />
+      <workItem from="1798359899136" duration="12066000" />
+      <workItem from="1798380417820" duration="14000" />
+      <workItem from="1798380452428" duration="2990000" />
     </task>
     <task id="LOCAL-00001" summary="add mxGraph,add create Quest diagramm">
       <option name="closed" value="true" />
@@ -524,6 +534,17 @@
     <MESSAGE value="ref: services created session" />
     <MESSAGE value="ref: little refactor" />
     <option name="LAST_COMMIT_MESSAGE" value="ref: little refactor" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/config/ApplicationProperties.java</url>
+          <line>32</line>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
