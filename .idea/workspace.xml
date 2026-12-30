@@ -10,7 +10,6 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c73721ae-0b08-4b42-b525-dedb69f1b5ea" name="Changes" comment="ref: little refactor">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/readme.md" beforeDir="false" afterPath="$PROJECT_DIR$/readme.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -463,7 +462,7 @@
       <workItem from="1798380452428" duration="5195000" />
       <workItem from="1798475415803" duration="7216000" />
       <workItem from="1798521080700" duration="4404000" />
-      <workItem from="1798563094207" duration="8312000" />
+      <workItem from="1798563094207" duration="8681000" />
     </task>
     <task id="LOCAL-00001" summary="add mxGraph,add create Quest diagramm">
       <option name="closed" value="true" />
