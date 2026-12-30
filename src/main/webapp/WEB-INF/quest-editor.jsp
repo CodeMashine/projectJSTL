@@ -84,6 +84,7 @@
 </script>
 <script src="${pageContext.request.contextPath}/mxgraph/mxClient.min.js"></script>
 <script> window.App = {}; </script>
+<script> window.contextPath = "${pageContext.request.contextPath}" </script>
 
 <script src="${pageContext.request.contextPath}/script/sendQuestToServer.js"></script>
 <script src="${pageContext.request.contextPath}/script/questLoader.js"></script>

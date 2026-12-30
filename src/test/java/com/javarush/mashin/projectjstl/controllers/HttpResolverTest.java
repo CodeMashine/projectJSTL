@@ -13,9 +13,10 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 class HttpResolverTest {
-	private static final String QUEST_URL = "/quest-page";
-	private static final String ROOT_URL = "/";
-	private static final String UNKNOWN_URL = "/unknown";
+	private static final String CONTEXT_PATH = "/questgame";
+	private static final String QUEST_URL = "/questgame/quest-page";
+	private static final String ROOT_URL = "/questgame/";
+	private static final String UNKNOWN_URL = "/questgame/unknown";
 	private static final Class<QuestPage> CORRECT_COMMAND_RESPONSE = QuestPage.class;
 	private static final Class<Home> CORRECT_DEFAULT_RESPONSE = Home.class;
 	private HttpResolver resolver;
@@ -30,6 +31,7 @@ class HttpResolverTest {
 	@Test
 	void handleCorrectEmptyInputURL() {
 		when(request.getRequestURI()).thenReturn(ROOT_URL);
+		when(request.getContextPath()).thenReturn(CONTEXT_PATH);
 		Command command = resolver.resolve(request);
 		assertInstanceOf(CORRECT_DEFAULT_RESPONSE, command);
 	}
@@ -37,6 +39,7 @@ class HttpResolverTest {
 	@Test
 	void handleCorrectInputURL() {
 		when(request.getRequestURI()).thenReturn(QUEST_URL);
+		when(request.getContextPath()).thenReturn(CONTEXT_PATH);
 		Command command = resolver.resolve(request);
 		assertInstanceOf(CORRECT_COMMAND_RESPONSE, command);
 	}
@@ -44,6 +47,7 @@ class HttpResolverTest {
 	@Test
 	void cacheTest(){
 		when(request.getRequestURI()).thenReturn(QUEST_URL);
+		when(request.getContextPath()).thenReturn(CONTEXT_PATH);
 		Command command0 = resolver.resolve(request);
 		Command command1 = resolver.resolve(request);
 		assertSame(command0, command1);
@@ -52,6 +56,7 @@ class HttpResolverTest {
 	@Test
 	void handleUnknownURL(){
 		when(request.getRequestURI()).thenReturn(UNKNOWN_URL);
+		when(request.getContextPath()).thenReturn(CONTEXT_PATH);
 		assertThrows(ProjectJSTLException.class, () -> resolver.resolve(request));
 	}
 }

@@ -5,7 +5,7 @@ deleteBtns.forEach(btn => {
 
     btn.addEventListener("click", async () => {
         if (confirm("Delete quest ?")) {
-            const response = await fetch(`/delete-quest?id=${currentId}`, {
+            const response = await fetch(`${contextPath}/delete-quest?id=${currentId}`, {
                 method: 'POST'
             });
 

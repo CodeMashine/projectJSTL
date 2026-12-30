@@ -1,5 +1,6 @@
 package com.javarush.mashin.projectjstl.commands;
 
+import com.javarush.mashin.projectjstl.util.Urls;
 import jakarta.servlet.http.HttpServletRequest;
 
 import java.util.stream.Collectors;
@@ -25,6 +26,4 @@ public interface Command {
 				s -> s.matches("[A-Z]") ? Stream.of("-", s) : Stream.of(s)).collect(Collectors.joining()).toLowerCase();
 		return snakeName.startsWith("-") ? snakeName.substring(1) : snakeName;
 	}
-
-
 }

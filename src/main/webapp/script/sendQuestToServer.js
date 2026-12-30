@@ -9,7 +9,7 @@ App.sendQuestToServer = async (questId, questName, questXml, questJson) => {
     }
 
     try {
-        const response = await fetch(`/save-quest`, {
+        const response = await fetch(`${contextPath}/save-quest`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'

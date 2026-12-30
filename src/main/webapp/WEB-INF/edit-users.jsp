@@ -32,7 +32,7 @@
                         <td>${user.getName()}</td>
                         <td><a href="${pageContext.request.contextPath}/edit-profile?id=${user.getId()}"
                                class="btn btn-primary btn-sm">Edit</a></td>
-                        <td><a class="btn btn-primary btn-sm delete-user" data-userId="${user.getId()}" >Delete</a></td>
+                        <td><a class="btn btn-primary btn-sm delete-user" data-userId="${user.getId()}">Delete</a></td>
                     </tr>
                 </c:forEach>
                 </tbody>
@@ -42,6 +42,7 @@
 </section>
 
 <jsp:include page="/WEB-INF/footer.jsp"/>
+<script> window.contextPath = "${pageContext.request.contextPath}" </script>
 <script src="${pageContext.request.contextPath}/script/deleteUserResponse.js"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 
 <nav class="navbar navbar-expand-md bg-dark py-3 header" data-bs-theme="dark">
-    <div class="container"><a class="navbar-brand d-flex align-items-center" href="/"><span
+    <div class="container"><a class="navbar-brand d-flex align-items-center" href="${pageContext.request.contextPath}/"><span
             class="bs-icon-sm bs-icon-rounded bs-icon-primary d-flex justify-content-center align-items-center me-2 bs-icon"><svg
             class="bi bi-bezier" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor"
             viewBox="0 0 16 16">
@@ -15,18 +15,18 @@
         <div class="collapse navbar-collapse" id="navcol-5">
             <c:if test="${not empty sessionScope.user}">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="/home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/home">Home</a></li>
                     <c:if test="${sessionScope.user.getRole().toString()=='ADMIN'}">
-                        <li class="nav-item"><a class="nav-link" href="/quest-management">Quest management</a></li>
-                        <li class="nav-item"><a class="nav-link" href="/edit-users">All users</a></li>
+                        <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/quest-management">Quest management</a></li>
+                        <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/edit-users">All users</a></li>
                     </c:if>
-                    <li class="nav-item"><a class="nav-link" href="/statistic">Statistic</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/edit-profile?id=${sessionScope.user.getId()}">Edit profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/statistic">Statistic</a></li>
+                    <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/edit-profile?id=${sessionScope.user.getId()}">Edit profile</a></li>
                 </ul>
                 <span class="navbar-text text-white ms-3 me-3" data-bs-theme="dark">
                         ${sessionScope.user.getName()}
                 </span>
-                <a class="btn btn-primary ms-md-2 btn-outline-light btn-sm" role="button" href="/log-out">Log out</a>
+                <a class="btn btn-primary ms-md-2 btn-outline-light btn-sm" role="button" href="${pageContext.request.contextPath}/log-out">Log out</a>
             </c:if>
         </div>
     </div>

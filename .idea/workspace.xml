@@ -10,15 +10,23 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c73721ae-0b08-4b42-b525-dedb69f1b5ea" name="Changes" comment="ref: little refactor">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/config/LiquiBaseStarter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/LiquiBaseStarter.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/config/Config.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/config/Config.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/config/MyHibernate.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/config/MyHibernate.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/commands/Command.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/commands/Command.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/config/ApplicationProperties.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/config/ApplicationProperties.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/controllers/FrontController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/controllers/FrontController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/hibernate.cfg.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/controllers/HttpResolver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/controllers/HttpResolver.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/edit-users.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/edit-users.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/header.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/header.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/hero-no-login.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/hero-no-login.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/quest-editor.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/quest-editor.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/quest-management.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/quest-management.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/script/deleteQuestResponse.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/script/deleteQuestResponse.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/script/deleteUserResponse.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/script/deleteUserResponse.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/script/sendQuestToServer.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/script/sendQuestToServer.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/javarush/mashin/projectjstl/controllers/HttpResolverTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/javarush/mashin/projectjstl/controllers/HttpResolverTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/javarush/mashin/projectjstl/service/UserServiceTest.java" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -92,7 +100,9 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.LiquiBaseStarter.executor": "Run",
+    "JUnit.HttpResolverTest.cacheTest.executor": "Run",
     "JUnit.HttpResolverTest.executor": "Run",
+    "JUnit.HttpResolverTest.handleCorrectEmptyInputURL.executor": "Run",
     "JUnit.JsonQuestParserTest.executor": "Run",
     "JUnit.JsonQuestParserTest.questHaveLose.executor": "Debug",
     "JUnit.JsonQuestParserTest.questHaveStart.executor": "Debug",
@@ -171,19 +181,6 @@
     </option>
   </component>
   <component name="RunManager" selected="Tomcat Server.Tomcat 10.1.36">
-    <configuration name="LiquiBaseStarter" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="com.javarush.mashin.projectjstl.config.LiquiBaseStarter" />
-      <module name="projectJSTL" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.javarush.mashin.projectjstl.config.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="HttpResolverTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="projectJSTL" />
       <extension name="coverage">
@@ -195,6 +192,38 @@
       <option name="PACKAGE_NAME" value="com.javarush.mashin.projectjstl.controllers" />
       <option name="MAIN_CLASS_NAME" value="com.javarush.mashin.projectjstl.controllers.HttpResolverTest" />
       <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="HttpResolverTest.cacheTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="projectJSTL" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.javarush.mashin.projectjstl.controllers.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.javarush.mashin.projectjstl.controllers" />
+      <option name="MAIN_CLASS_NAME" value="com.javarush.mashin.projectjstl.controllers.HttpResolverTest" />
+      <option name="METHOD_NAME" value="cacheTest" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="HttpResolverTest.handleCorrectEmptyInputURL" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="projectJSTL" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.javarush.mashin.projectjstl.controllers.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.javarush.mashin.projectjstl.controllers" />
+      <option name="MAIN_CLASS_NAME" value="com.javarush.mashin.projectjstl.controllers.HttpResolverTest" />
+      <option name="METHOD_NAME" value="handleCorrectEmptyInputURL" />
+      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -225,22 +254,6 @@
       <option name="PACKAGE_NAME" value="com.javarush.mashin.projectjstl.service" />
       <option name="MAIN_CLASS_NAME" value="com.javarush.mashin.projectjstl.service.UserServiceUT" />
       <option name="METHOD_NAME" value="authenticateDenied" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="UserServiceUT.successAddUser" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="projectJSTL" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.javarush.mashin.projectjstl.service.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="com.javarush.mashin.projectjstl.service" />
-      <option name="MAIN_CLASS_NAME" value="com.javarush.mashin.projectjstl.service.UserServiceUT" />
-      <option name="METHOD_NAME" value="successAddUser" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -339,11 +352,11 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.UserServiceUT.authenticateDenied" />
-        <item itemvalue="JUnit.UserServiceUT" />
-        <item itemvalue="JUnit.UserServiceUT.successAddUser" />
         <item itemvalue="JUnit.HttpResolverTest" />
-        <item itemvalue="Application.LiquiBaseStarter" />
+        <item itemvalue="JUnit.HttpResolverTest.handleCorrectEmptyInputURL" />
+        <item itemvalue="JUnit.UserServiceUT" />
+        <item itemvalue="JUnit.HttpResolverTest.cacheTest" />
+        <item itemvalue="JUnit.UserServiceUT.authenticateDenied" />
       </list>
     </recent_temporary>
   </component>
@@ -462,7 +475,10 @@
       <workItem from="1798283949218" duration="110000" />
       <workItem from="1798359899136" duration="12066000" />
       <workItem from="1798380417820" duration="14000" />
-      <workItem from="1798380452428" duration="2990000" />
+      <workItem from="1798380452428" duration="5195000" />
+      <workItem from="1798475415803" duration="7216000" />
+      <workItem from="1798521080700" duration="4404000" />
+      <workItem from="1798563094207" duration="6003000" />
     </task>
     <task id="LOCAL-00001" summary="add mxGraph,add create Quest diagramm">
       <option name="closed" value="true" />
@@ -534,17 +550,6 @@
     <MESSAGE value="ref: services created session" />
     <MESSAGE value="ref: little refactor" />
     <option name="LAST_COMMIT_MESSAGE" value="ref: little refactor" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/com/javarush/mashin/projectjstl/config/ApplicationProperties.java</url>
-          <line>32</line>
-          <option name="timeStamp" value="4" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

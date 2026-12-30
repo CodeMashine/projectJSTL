@@ -5,7 +5,7 @@ deleteBtns.forEach(btn => {
 
     btn.addEventListener("click", async () => {
         if (confirm("Delete user id :"+currentId+"?")) {
-            const response = await fetch(`/delete-profile?id=${currentId}`, {
+            const response = await fetch(`${contextPath}/delete-profile?id=${currentId}`, {
                 method: 'POST'
             });
 

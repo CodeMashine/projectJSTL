@@ -32,17 +32,13 @@ public class ApplicationProperties extends Properties {
 			if (value.startsWith("${") && value.endsWith("}")) {
 				String[] inlet = value.substring(2, value.length() - 1)
 						.split(":", 2);
-
+				if (inlet.length != 2) {
+					throw new ProjectJSTLException("Invalid key: " + key);
+				}
 				String envKey = inlet[0];
 				String defaultValue = inlet[1];
 				this.setProperty(key, externalEnv.getOrDefault(envKey, defaultValue));
 			}
 		}
 	}
-
-	private String getKeyEnvFormat(String key) {
-		return key.replace(".", "_")
-				.toUpperCase();
-	}
-
 }

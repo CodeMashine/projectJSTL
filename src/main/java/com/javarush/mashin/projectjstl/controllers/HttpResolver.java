@@ -11,12 +11,12 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class HttpResolver {
 
-	private final Map<String, Command> componentCash = new ConcurrentHashMap<>();
+	private final Map<String, Command> componentCache = new ConcurrentHashMap<>();
 
 	public Command resolve(HttpServletRequest req) {
-		String rawComponentName = req.getRequestURI();
-		if(componentCash.containsKey(rawComponentName)) {
-			return componentCash.get(rawComponentName);
+		String rawComponentName = req.getRequestURI().substring(req.getContextPath().length());
+		if(componentCache.containsKey(rawComponentName)) {
+			return componentCache.get(rawComponentName);
 		}
 		String componentName = rawComponentName.equals("/") ? Urls.HOME : rawComponentName;
 		componentName = componentName.split("[/?#]")[1].replace("/", "");
@@ -26,7 +26,7 @@ public class HttpResolver {
 		try {
 			Class<?> aClass = Class.forName(componentPath);
 			Command command = (Command) BeanFactory.getBean(aClass);
-			componentCash.put(rawComponentName,command);
+			componentCache.put(rawComponentName,command);
 			return command;
 		} catch (ClassNotFoundException e) {
 			throw new ProjectJSTLException("Requested Command class not found",e);
